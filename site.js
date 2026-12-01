@@ -484,20 +484,18 @@
     }
     location.href = href;
   }
-  var FORM_ENDPOINT = "https://formsubmit.co/377b52cf505cbfe923fcec89eeee6cae";
-  var MAX_UPLOAD = 10 * 1024 * 1024;
-  // FormSubmit reCAPTCHA. Off: the post goes through a hidden frame. On success FormSubmit
-  // redirects that frame to /thank-you/, and this page follows. A cross-origin or unreadable
-  // load counts too (FormSubmit's own page, a Cloudflare interstitial, or a script or meta
-  // redirect), and this page still goes to /thank-you/. On: the visitor is sent to
-  // FormSubmit's captcha page (it cannot load in a frame), then lands on /thank-you/.
-  // The form conversion is AW-18528347675/PTnLCK3M2aodEJvMgINF. /thank-you/ fires it once
-  // from si_submitted. If the visitor already opened the mailto or tel fallback, the hit is
-  // fired here instead, and si_converted keeps /thank-you/ from firing it again.
-  // A network error, or 12 seconds with no load, shows a prefilled email and a phone link.
-  // That path records form_fallback with no send_to, so it is not the form conversion.
+  // Forms post to our own lead endpoint (SimpleSign on Render), which emails the lead through Resend.
+  // It replaced FormSubmit on 2026-12-01. Success is a JSON { ok: true } reply; the page then goes to
+  // /thank-you/, which fires the form conversion AW-18528347675/PTnLCK3M2aodEJvMgINF once from
+  // si_submitted. If the visitor already opened the mailto or tel fallback, the hit is fired here
+  // instead, and si_converted keeps /thank-you/ from firing it again.
+  // A network error, an error reply, or 12 seconds with no reply shows a prefilled email and a phone
+  // link. That path records form_fallback with no send_to, so it is not the form conversion.
+  // The endpoint is on a free instance that sleeps when idle, so the first touch of a form wakes it.
   // Phone taps stay on the tel: listener above, including the fallback call link.
-  var USE_CAPTCHA = false;
+  var FORM_ENDPOINT = "https://simplesign.onrender.com/api/lead";
+  var FORM_WAKE_URL = "https://simplesign.onrender.com/healthz";
+  var MAX_UPLOAD = 10 * 1024 * 1024;
   var THANK_YOU = "/thank-you/";
   var FORM_CONVERSION = "AW-18528347675/PTnLCK3M2aodEJvMgINF";
   var FALLBACK_WAIT_MS = 12000;
@@ -508,25 +506,6 @@
   function fallbackAddress(form) {
     var to = String(form.getAttribute("data-fallback-email") || "info@simpleinsure.co").trim();
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) ? to : "info@simpleinsure.co";
-  }
-  function frameLocation(frame) {
-    try {
-      var win = frame.contentWindow;
-      if (!win) return { path: "", href: "", unreadable: true };
-      var loc = win.location;
-      if (!loc) return { path: "", href: "", unreadable: true };
-      var href = loc.href || "";
-      return { path: loc.pathname || "", href: href, unreadable: false };
-    } catch (e) {
-      return null;
-    }
-  }
-  function isBlankFrame(info) {
-    // Null location and cross-origin frames are unreadable, not blank.
-    // Only the frame's initial about:blank load should be ignored.
-    if (!info || info.unreadable) return false;
-    if (!info.href || info.href === "about:blank") return true;
-    return info.path === "blank";
   }
   function formConversionRecorded() {
     try { return sessionStorage.getItem("si_converted") === "1"; } catch (e) { return false; }
@@ -710,19 +689,16 @@
     }
     var fields = [
       ["_subject", form.hasAttribute("data-subject-exact") ? subject : "Website: " + subject],
-      ["_template", "table"],
       ["_honey", ""],
-      ["_next", location.origin + thankYouUrl(form)],
+      ["_page", location.pathname],
+      ["_form", subject],
       ["Form", subject]
     ];
-    if (!USE_CAPTCHA) fields.splice(2, 0, ["_captcha", "false"]);
     var used = {};
     fields.forEach(function (f) { used[f[0]] = 1; });
     var email = form.querySelector('input[type="email"]');
     if (email && String(email.value || "").trim()) fields.push(["_replyto", String(email.value).trim()]);
-    var autoresponse = form.getAttribute("data-autoresponse");
-    if (autoresponse) fields.push(["_autoresponse", autoresponse]);
-    postLines.forEach(function (line, i) {
+    lines.forEach(function (line, i) {
       var k = line.indexOf(": ");
       var key = k > 0 ? line.slice(0, k) : "Item " + (i + 1);
       var val = k > 0 ? line.slice(k + 2) : line;
@@ -730,55 +706,16 @@
       used[key] = 1;
       fields.push([key, val]);
     });
-    if (files.length) fields.push(["Files attached", fileNames]);
-    var name = "fs" + Date.now();
-    var frame = d.createElement("iframe");
-    frame.name = name;
-    frame.title = "Form transport";
-    frame.setAttribute("aria-hidden", "true");
-    frame.tabIndex = -1;
-    frame.style.cssText = "position:absolute;width:0;height:0;border:0;left:-10000px";
-    var post = d.createElement("form");
-    post.method = "POST";
-    post.enctype = "multipart/form-data";
-    post.action = FORM_ENDPOINT;
-    post.target = name;
-    post.hidden = true;
-    fields.forEach(function (f) {
-      var input = d.createElement("input");
-      input.type = "hidden";
-      input.name = f[0];
-      input.value = f[1];
-      post.appendChild(input);
-    });
-    var attached = 0;
+    var body;
     try {
-      files.forEach(function (f, i) {
-        var dt = new DataTransfer();
-        dt.items.add(f);
-        var input = d.createElement("input");
-        input.type = "file";
-        input.name = i === 0 ? "attachment" : "attachment" + (i + 1);
-        input.files = dt.files;
-        post.appendChild(input);
-        attached++;
-      });
+      body = new FormData();
+      fields.forEach(function (f) { body.append(f[0], f[1]); });
+      files.forEach(function (f, i) { body.append(i === 0 ? "attachment" : "attachment" + (i + 1), f, f.name); });
     } catch (e) {
-      attached = 0;
+      body = null;
     }
-    if (files.length && !attached) {
-      [].slice.call(post.querySelectorAll('input[type="file"]')).forEach(function (el) { el.remove(); });
-      form.querySelectorAll('input[type="file"]').forEach(function (orig) {
-        if (!orig.files || !orig.files.length || offForm(orig, form)) return;
-        var input = d.createElement("input");
-        input.type = "file";
-        input.name = attached === 0 ? "attachment" : "attachment" + (attached + 1);
-        try { input.files = orig.files; post.appendChild(input); attached++; } catch (e2) {}
-      });
-    }
-    if (files.length && !attached) {
+    if (!body || typeof fetch !== "function") {
       showFallback(form, subject, mailLines, "error");
-      fail("This browser could not attach your files. Email them to " + fallbackAddress(form) + " or call " + OFFICE_PHONE_LABEL + ".");
       return;
     }
     if (btn) { btn.disabled = true; btn.textContent = files.length ? "Uploading\u2026" : "Sending\u2026"; }
@@ -794,29 +731,18 @@
         else sessionStorage.removeItem("si_reason");
       } catch (e) {}
     }
-    if (USE_CAPTCHA) {
-      post.target = "_self";
-      d.body.appendChild(post);
-      markSubmitted();
-      post.submit();
-      return;
-    }
-    var attempt = { frame: frame, post: post, settled: false, fallbackShown: false };
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var attempt = { settled: false, fallbackShown: false };
     form.__attempt = attempt;
     function clearTimers() {
       if (attempt.soft) clearTimeout(attempt.soft);
       if (attempt.hard) clearTimeout(attempt.hard);
-    }
-    function removeTransport() {
-      if (frame.parentNode) frame.remove();
-      if (post.parentNode) post.remove();
     }
     function isCurrent() { return form.__attempt === attempt; }
     function succeed() {
       if (attempt.settled) return;
       attempt.settled = true;
       clearTimers();
-      removeTransport();
       if (form.__handoff) {
         // Mail or the phone is already open, so stay here and count once.
         // si_converted stops /thank-you/ from recording the same submission.
@@ -833,53 +759,38 @@
       if (attempt.settled) return;
       attempt.settled = true;
       clearTimers();
-      removeTransport();
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
       if (!isCurrent()) return;
       try { sessionStorage.removeItem("si_submitted"); sessionStorage.removeItem("si_reason"); } catch (e) {}
       showFallback(form, subject, mailLines, why || "error");
-    }
-    function giveUp() {
-      hardFail("error");
     }
     attempt.soft = setTimeout(function () {
       if (attempt.settled || !isCurrent()) return;
       attempt.fallbackShown = true;
       showFallback(form, subject, mailLines, "timeout");
     }, FALLBACK_WAIT_MS);
-    attempt.hard = setTimeout(giveUp, files.length ? FALLBACK_UPLOAD_GIVE_UP_MS : FALLBACK_GIVE_UP_MS);
-    function landedOnThanks() {
-      var info = frameLocation(frame);
-      if (!info || info.unreadable) return false;
-      var path = info.path || "";
-      return path === "/thank-you" || path.indexOf("/thank-you/") === 0;
-    }
-    frame.addEventListener("load", function () {
-      if (!attempt.posted || attempt.settled) return;
-      var info = frameLocation(frame);
-      if (isBlankFrame(info)) return;
-      if (form.hasAttribute("data-require-thanks")) {
-        // Quote requests count only when the frame reaches /thank-you/.
-        // A Cloudflare error page or a challenge is not a sent request.
-        // The timeout still shows the email and phone fallback.
-        // A later load of /thank-you/ still counts, including after that fallback.
-        if (landedOnThanks()) succeed();
-        return;
-      }
-      // Other forms: a thank-you page, a cross-origin document, or an unreadable
-      // location counts as a likely success. A later load still counts after the
-      // fallback is shown.
-      succeed();
-    });
-    frame.addEventListener("error", function () {
-      if (!attempt.posted) return;
+    attempt.hard = setTimeout(function () { hardFail("error"); }, files.length ? FALLBACK_UPLOAD_GIVE_UP_MS : FALLBACK_GIVE_UP_MS);
+    markSubmitted();
+    var opts = { method: "POST", body: body, mode: "cors", credentials: "omit" };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(FORM_ENDPOINT, opts).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok && data && data.ok) succeed();
+        else hardFail("error");
+      });
+    }, function () {
       hardFail("error");
     });
-    d.body.appendChild(frame);
-    d.body.appendChild(post);
-    markSubmitted();
-    attempt.posted = true;
-    post.submit();
   }
+  function wakeFormEndpoint() {
+    if (wakeFormEndpoint.done || typeof fetch !== "function") return;
+    wakeFormEndpoint.done = true;
+    try { fetch(FORM_WAKE_URL, { mode: "no-cors", credentials: "omit", cache: "no-store" }).catch(function () {}); } catch (e) {}
+  }
+  d.querySelectorAll("form.wizard").forEach(function (form) {
+    form.addEventListener("focusin", wakeFormEndpoint);
+    form.addEventListener("pointerdown", wakeFormEndpoint);
+  });
   d.querySelectorAll("form.wizard").forEach(function (form) {
     var panes = [].slice.call(form.querySelectorAll("[data-step]"));
     var total = panes.length;
