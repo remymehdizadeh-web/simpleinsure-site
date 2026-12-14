@@ -49,7 +49,8 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-// The form post reaches this URL inside a hidden frame before the visitor does. Count once, on the real page.
+// Count once, on the real page, and only after the form page stored a provider id for this send.
+// A visit with no id, or an id-less si_submitted flag left from an unfinished attempt, is not a lead.
 // si_converted is set when this hit already fired for the same submission, so it is not counted again.
 if (window.top === window.self) {
   gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
@@ -57,10 +58,15 @@ if (window.top === window.self) {
   try {
     if (sessionStorage.getItem('si_converted') === '1') {
       sessionStorage.removeItem('si_submitted');
-    } else if (sessionStorage.getItem('si_submitted') === '1') {
+      sessionStorage.removeItem('si_lead_id');
+    } else if (sessionStorage.getItem('si_submitted') === '1' && sessionStorage.getItem('si_lead_id')) {
       sessionStorage.setItem('si_converted', '1');
       sessionStorage.removeItem('si_submitted');
+      sessionStorage.removeItem('si_lead_id');
       gtag('event', 'conversion', {'send_to': 'AW-18528347675/PTnLCK3M2aodEJvMgINF'});
+    } else {
+      sessionStorage.removeItem('si_submitted');
+      sessionStorage.removeItem('si_lead_id');
     }
   } catch (e) {}
 }
@@ -154,6 +160,6 @@ if (window.top === window.self) {
   </div>
 </footer>
 <a class="quote-sticky" href="../quote/">Get a quote</a>
-<script src="../site.js?v=55" defer></script>
+<script src="../site.js?v=56" defer></script>
 </body>
 </html>

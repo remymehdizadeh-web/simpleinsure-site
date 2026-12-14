@@ -485,12 +485,15 @@
     location.href = href;
   }
   // Forms post to our own lead endpoint (SimpleSign on Render), which emails the lead through Resend.
-  // It replaced FormSubmit on 2026-12-01. Success is a JSON { ok: true } reply; the page then goes to
-  // /thank-you/, which fires the form conversion AW-18528347675/PTnLCK3M2aodEJvMgINF once from
-  // si_submitted. If the visitor already opened the mailto or tel fallback, the hit is fired here
-  // instead, and si_converted keeps /thank-you/ from firing it again.
-  // A network error, an error reply, or 12 seconds with no reply shows a prefilled email and a phone
-  // link. That path records form_fallback with no send_to, so it is not the form conversion.
+  // It replaced FormSubmit on 2026-12-01. A delivered send is JSON { ok: true, id: "<provider id>" }.
+  // Only that reply is a success. { ok: true } with no id is not a send (the honeypot reply) and does
+  // not count. On a delivered send the page goes to /thank-you/, which fires the form conversion
+  // AW-18528347675/PTnLCK3M2aodEJvMgINF once, and only when si_submitted and si_lead_id were set
+  // after that reply. The flag is not set when the request starts. If the visitor already opened the
+  // mailto or tel fallback, the hit is fired here instead, and si_converted keeps /thank-you/ from
+  // firing it again. A network error, an error reply, a reply with no provider id, or 12 seconds with
+  // no reply shows a prefilled email and a phone link. That path records form_fallback with no
+  // send_to, so it is not the form conversion.
   // The endpoint is on a free instance that sleeps when idle, so the first touch of a form wakes it.
   // Phone taps stay on the tel: listener above, including the fallback call link.
   var FORM_ENDPOINT = "https://simplesign.onrender.com/api/lead";
@@ -515,9 +518,13 @@
     try {
       sessionStorage.setItem("si_converted", "1");
       sessionStorage.removeItem("si_submitted");
+      sessionStorage.removeItem("si_lead_id");
     } catch (e) {}
     if (typeof gtag !== "function") return;
     gtag("event", "conversion", { send_to: FORM_CONVERSION });
+  }
+  function leadDelivered(data) {
+    return !!(data && data.ok === true && typeof data.id === "string" && data.id.trim());
   }
   function trackFormFallback(form, why) {
     form.setAttribute("data-fallback-reason", why || "error");
@@ -598,6 +605,7 @@
           form.__handoff = true;
           try {
             sessionStorage.removeItem("si_submitted");
+            sessionStorage.removeItem("si_lead_id");
             sessionStorage.removeItem("si_reason");
           } catch (err2) {}
         });
@@ -722,9 +730,10 @@
     if (err) err.hidden = true;
     form.__handoff = false;
     form.removeAttribute("data-fallback-tracked");
-    function markSubmitted() {
+    function markSubmitted(leadId) {
       try {
         sessionStorage.setItem("si_submitted", "1");
+        sessionStorage.setItem("si_lead_id", String(leadId));
         sessionStorage.removeItem("si_converted");
         var reason = reasonValue(form);
         if (reason) sessionStorage.setItem("si_reason", reason);
@@ -739,20 +748,22 @@
       if (attempt.hard) clearTimeout(attempt.hard);
     }
     function isCurrent() { return form.__attempt === attempt; }
-    function succeed() {
+    function succeed(leadId) {
       if (attempt.settled) return;
+      if (!leadId) return;
       attempt.settled = true;
       clearTimers();
       if (form.__handoff) {
         // Mail or the phone is already open, so stay here and count once.
-        // si_converted stops /thank-you/ from recording the same submission.
+        // The provider id is the delivered send. si_converted stops /thank-you/
+        // from recording the same submission.
         fireFormConversion();
         var note = form.querySelector(".done:not(.sent) .lede");
         if (note) note.textContent = "The page send went through as well. If your email or call is already open, you can finish that.";
         return;
       }
-      // Keep si_submitted so /thank-you/ records the conversion. Do not fire it here.
-      markSubmitted();
+      // Set the flag only after the provider id is in hand, then let /thank-you/ record it.
+      markSubmitted(leadId);
       location.replace(thankYouUrl(form));
     }
     function hardFail(why) {
@@ -761,7 +772,11 @@
       clearTimers();
       if (ctrl) { try { ctrl.abort(); } catch (e) {} }
       if (!isCurrent()) return;
-      try { sessionStorage.removeItem("si_submitted"); sessionStorage.removeItem("si_reason"); } catch (e) {}
+      try {
+        sessionStorage.removeItem("si_submitted");
+        sessionStorage.removeItem("si_lead_id");
+        sessionStorage.removeItem("si_reason");
+      } catch (e) {}
       showFallback(form, subject, mailLines, why || "error");
     }
     attempt.soft = setTimeout(function () {
@@ -770,12 +785,11 @@
       showFallback(form, subject, mailLines, "timeout");
     }, FALLBACK_WAIT_MS);
     attempt.hard = setTimeout(function () { hardFail("error"); }, files.length ? FALLBACK_UPLOAD_GIVE_UP_MS : FALLBACK_GIVE_UP_MS);
-    markSubmitted();
     var opts = { method: "POST", body: body, mode: "cors", credentials: "omit" };
     if (ctrl) opts.signal = ctrl.signal;
     fetch(FORM_ENDPOINT, opts).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (res.ok && data && data.ok) succeed();
+        if (res.ok && leadDelivered(data)) succeed(data.id.trim());
         else hardFail("error");
       });
     }, function () {
