@@ -54,8 +54,9 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What insurance does a New York business need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the business, the lease, and whether there are employees. Most commercial accounts look at property, liability, and workers compensation when there are employees. We read what you have. The policy that is issued controls the coverage."}},{"@type":"Question","name":"Do you only work in New York?","acceptedAnswer":{"@type":"Answer","text":"New York is the home market. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. If an account needs a license we do not hold, we say so before a placement."}},{"@type":"Question","name":"Does a businessowners policy include workers compensation?","acceptedAnswer":{"@type":"Answer","text":"Usually no. A businessowners policy packages property and liability for some smaller firms. Workers compensation, disability benefits, and Paid Family Leave are separate. Whether a firm qualifies depends on the insurer."}},{"@type":"Question","name":"Is a certificate the same as coverage?","acceptedAnswer":{"@type":"Answer","text":"No. A certificate summarizes a policy. It does not add an additional insured or raise a limit. Those changes have to be on the policy."}},{"@type":"Question","name":"Do you insure buildings outside New York?","acceptedAnswer":{"@type":"Answer","text":"The core market is New York. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. A placement still depends on the insurer and on the license."}},{"@type":"Question","name":"Can one broker handle the building and the business in it?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. A mixed-use building and the business in it are usually separate policies. Each policy stands on its own. What each one covers depends on that policy."}},{"@type":"Question","name":"What does a personal umbrella policy cover?","acceptedAnswer":{"@type":"Answer","text":"A personal umbrella adds liability limits above your home, condo, co-op, renters, and auto policies. It pays after the liability limit on the policy underneath is used up, subject to its own terms. Some umbrellas also cover claims such as libel or slander. It does not cover your own home, car, or belongings, and it usually does not cover business activities. What is covered depends on the policy."}},{"@type":"Question","name":"Do I need certain limits on my home and auto policies before I buy an umbrella?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. Insurers often require minimum liability limits on the home and auto policies underneath before they will write an umbrella. The required limits differ by insurer. Send your current declarations pages and we will check them."}}]}</script>
 <link rel="stylesheet" href="../v3.css?v=5">
+<link rel="stylesheet" href="../v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -68,138 +69,239 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="k-page k-inner k-coverage">
+<main id="main" class="s4-page s4-cover">
+  <style>
+    #main.s4-page.s4-cover .s4-lead a{color:var(--link);text-decoration:underline}
+    #main.s4-page .s4-cover-program{min-height:clamp(380px,34vw,490px);border-top-left-radius:34% 30%}
+    #main.s4-page .s4-cover-program h2{font-size:clamp(34px,3.5vw,50px)}
+    #main.s4-page.s4-cover .s4-card--photo::before{background:linear-gradient(0deg,#061A33FA 0%,#061A33C9 32%,#061A3314 84%)}
+    #main.s4-page .s4-cover-routes{width:100%}
+    #main.s4-page .s4-cover-routes a{font-size:19px;gap:20px}
+    #main.s4-page .s4-cover-routes a>img{width:72px;height:66px;border-radius:12px}
+    #main.s4-page .s4-cover-matrix .s4-cover-building{grid-column:span 2;padding-right:48%}
+    #main.s4-page .s4-cover-building .s4-media{position:absolute;inset:0 0 0 auto;width:43%;height:100%;border-radius:50% 0 0 0}
+    @media(min-width:981px){
+      #main.s4-page .s4-cover-faq{position:sticky;top:112px}
+    }
+    @media(max-width:640px){
+      #main.s4-page .s4-cover-program{min-height:365px}
+      #main.s4-page .s4-cover-matrix{grid-template-columns:minmax(0,1fr)}
+      #main.s4-page .s4-cover-matrix .s4-cover-building{grid-column:auto;min-height:220px;padding-right:46%}
+      #main.s4-page .s4-cover-matrix .s4-card--icon:not(.s4-cover-building){display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;min-height:0;gap:17px;padding:24px 17px}
+      #main.s4-page .s4-cover-matrix a.s4-card--icon .s4-card__body{padding-right:22px}
+    }
+  </style>
 
-  <div class="k-wrap k-inner__top">
-    <nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Coverage</li></ol></nav>
-  </div>
+  <section class="s4-hero s4-hero--navy" aria-labelledby="coverage-h">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1440 540" preserveAspectRatio="none">
+      <path d="M0 526C338 64 954 -85 1440 147" stroke="currentColor" stroke-width="1"/>
+      <path d="M58 540C397 101 976 -43 1440 173" stroke="currentColor" stroke-width="1" opacity=".4"/>
+    </svg>
 
-  <section class="k-wrap k-split k-cover-intro" aria-labelledby="coverage-h">
-    <div class="k-hero__copy">
-      <p class="k-eyebrow">Coverage</p>
-      <h1 class="k-hero__title" id="coverage-h">Who we <span>cover.</span></h1>
-      <p class="k-lead"><a class="k-inline-jump" href="#personal">Personal</a> and <a class="k-inline-jump" href="#commercial">commercial</a>, many industries. Real estate is the specialty.</p>
-      <div class="k-actions k-hero__actions">
-        <a class="btn k-btn k-arrow" href="../quote/">Get a quote</a>
-        <a class="k-dial" href="tel:+15162267969">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
-          </svg>
-          (516) 226-7969
+    <div class="s4-wrap">
+      <nav class="s4-crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span aria-current="page">Coverage</span>
+      </nav>
+
+      <div class="s4-split">
+        <div class="s4-hero__copy">
+          <p class="s4-eyebrow">Coverage</p>
+          <h1 class="s4-title" id="coverage-h">Who we <span class="s4-mark">cover.<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
+          <p class="s4-lead"><a href="#personal">Personal</a> and <a href="#commercial">commercial</a>, many industries. Real estate is the specialty.</p>
+
+          <div class="s4-actions">
+            <a class="s4-btn s4-btn--light" href="../quote/">Get a quote</a>
+            <a class="s4-phone" href="tel:+15162267969">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+              </svg>
+              (516) 226-7969
+            </a>
+          </div>
+        </div>
+
+        <a class="s4-card s4-card--photo s4-cover-program" id="real-estate" href="../real-estate-program/" data-s4="photo">
+          <img
+            src="../photos/brick-fire-escapes-1200.webp"
+            srcset="../photos/brick-fire-escapes-800.webp 800w, ../photos/brick-fire-escapes-1200.webp 1200w, ../photos/brick-fire-escapes-1600.webp 1600w"
+            sizes="(max-width:800px) 92vw, (max-width:1350px) 44vw, 570px"
+            width="2000"
+            height="1333"
+            alt="Metal fire escapes running across a red brick New York apartment building"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async">
+          <span class="s4-eyebrow">Specialty</span>
+          <div class="s4-card__body">
+            <h2>Real Estate Program</h2>
+            <small>Landlords, mixed-use buildings, apartments, co-ops, and condos. New York, Queens, and Long Island.</small>
+          </div>
         </a>
       </div>
     </div>
-
-    <a class="k-program k-story" id="real-estate" href="../real-estate-program/">
-      <div class="k-hero__art">
-        <div class="k-media k-hero__photo">
-          <img src="../photos/brick-fire-escapes-1200.webp" srcset="../photos/brick-fire-escapes-800.webp 800w, ../photos/brick-fire-escapes-1200.webp 1200w, ../photos/brick-fire-escapes-1600.webp 1600w" sizes="(max-width: 800px) 92vw, (max-width: 1328px) 49vw, 640px" alt="Metal fire escapes running across a red brick New York apartment building" width="2000" height="1333" fetchpriority="high" decoding="async">
-        </div>
-        <div class="k-hero__caption">
-          <p class="k-eyebrow">Specialty</p>
-        </div>
-      </div>
-      <div class="k-program__body">
-        <div>
-          <h2>Real Estate Program</h2>
-          <p class="k-text">Landlords, mixed-use buildings, apartments, co-ops, and condos. New York, Queens, and Long Island.</p>
-        </div>
-        <span class="k-round-arrow k-outbound" aria-hidden="true"></span>
-      </div>
-    </a>
   </section>
 
   <div data-si-reading>
-    <section class="k-section k-band--tint k-lines" aria-labelledby="lines-h">
-      <div class="k-wrap">
-        <div class="k-head">
-          <h2 id="lines-h">Lines</h2>
-          <nav class="k-line-index" aria-label="Who we cover">
-            <a class="k-outbound" id="restaurants" href="../new-york-restaurant-insurance/"><span id="hospitality">Restaurants</span></a>
-            <a class="k-outbound" id="contractors" href="../new-york-contractor-insurance/"><span id="construction">Contractors</span></a>
-            <a class="k-arrow" id="offices" href="#professional">Offices</a>
-          </nav>
-        </div>
+    <section aria-labelledby="lines-h">
+      <div class="s4-band s4-band--white">
+        <div class="s4-wrap s4-split">
+          <div class="s4-stack" data-s4>
+            <h2 class="s4-title" id="lines-h">Lines</h2>
 
-        <div class="k-split k-split--top k-lines__grid">
-          <a class="k-card k-personal" id="personal" href="#personal-faq">
-            <div class="k-media">
-              <img src="../photos/home-brownstones-800.webp" srcset="../photos/home-brownstones-800.webp 800w, ../photos/home-brownstones-1200.webp 1200w, ../photos/home-brownstones-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 800px) 35vw, (max-width: 1328px) 32vw, 406px" alt="Brownstone homes with front steps and trees along a residential street" width="2000" height="2500" loading="lazy" decoding="async">
-            </div>
-            <div class="k-card__body">
-              <h3 class="k-card__title">Personal</h3>
-              <p>A personal umbrella adds liability limits above your home, condo, co-op, renters, and auto policies.</p>
+            <nav class="s4-links s4-cover-routes" aria-label="Who we cover">
+              <a id="restaurants" href="../new-york-restaurant-insurance/">
+                <img
+                  src="../photos/nyc-dining-800.webp"
+                  srcset="../photos/nyc-dining-800.webp 800w, ../photos/nyc-dining-1200.webp 1200w, ../photos/nyc-dining-1600.webp 1600w"
+                  sizes="72px"
+                  width="1600"
+                  height="1067"
+                  alt=""
+                  loading="lazy"
+                  decoding="async">
+                <span id="hospitality">Restaurants</span>
+              </a>
+              <a id="contractors" href="../new-york-contractor-insurance/">
+                <img
+                  src="../photos/contractor-street-800.webp"
+                  srcset="../photos/contractor-street-800.webp 800w, ../photos/contractor-street-1200.webp 1200w, ../photos/contractor-street-1600.webp 1600w"
+                  sizes="72px"
+                  width="2000"
+                  height="1334"
+                  alt=""
+                  loading="lazy"
+                  decoding="async">
+                <span id="construction">Contractors</span>
+              </a>
+              <a id="offices" href="#professional">
+                <img
+                  src="../photos/client-docs-800.webp"
+                  srcset="../photos/client-docs-800.webp 800w, ../photos/client-docs-1200.webp 1200w, ../photos/client-docs-1600.webp 1600w"
+                  sizes="72px"
+                  width="2000"
+                  height="2674"
+                  alt=""
+                  loading="lazy"
+                  decoding="async">
+                <span>Offices</span>
+              </a>
+            </nav>
+          </div>
+
+          <a class="s4-card s4-card--photo" id="personal" href="#personal-faq" data-s4="photo">
+            <img
+              src="../photos/home-brownstones-800.webp"
+              srcset="../photos/home-brownstones-800.webp 800w, ../photos/home-brownstones-1200.webp 1200w, ../photos/home-brownstones-1600.webp 1600w"
+              sizes="(max-width:800px) 92vw, (max-width:1350px) 44vw, 570px"
+              width="2000"
+              height="2500"
+              alt="Brownstone homes with front steps and trees along a residential street"
+              loading="lazy"
+              decoding="async">
+            <div class="s4-card__body">
+              <h3>Personal</h3>
+              <small>A personal umbrella adds liability limits above your home, condo, co-op, renters, and auto policies.</small>
             </div>
           </a>
+        </div>
+      </div>
 
-          <div class="k-commercial" id="commercial" role="group" aria-label="Commercial insurance">
-            <article class="k-line" id="property">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M3 28h26M6 28V5h13v23M19 12h7v16M10 10h1m3 0h1m-5 5h1m3 0h1m-5 5h1m3 0h1m-3 8v-4h3v4M22 17h1m-1 5h1"/>
+      <div class="s4-band s4-band--tint s4-coverage">
+        <div class="s4-wrap">
+          <div class="s4-grid s4-grid--4 s4-matrix s4-cover-matrix" id="commercial" role="group" aria-label="Commercial insurance" data-s4>
+            <article class="s4-card s4-card--icon s4-cover-building" id="property">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M8 42V12l20-5v35Z"/>
+                <path d="M4 42h40M8 42V12l20-5v35m0-26 12 4v22M14 17h2m5-2h2m-9 9h2m5-2h2m-9 9h2m5-2h2m11-4h2m-2 7h2M16 42v-6h5v6"/>
+                <path class="s4-stroke" d="M4 9Q23-3 44 10"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3>Property</h3>
                 <p>The building, the contents, and loss of rents.</p>
               </div>
+              <figure class="s4-media" data-s4="photo">
+                <img
+                  src="../photos/brownstone-street-800.webp"
+                  srcset="../photos/brownstone-street-800.webp 800w, ../photos/brownstone-street-1200.webp 1200w, ../photos/brownstone-street-1600.webp 1600w"
+                  sizes="(max-width:980px) 40vw, 260px"
+                  width="2000"
+                  height="1332"
+                  alt="A tree-lined Brooklyn street with brownstone stoops and parked cars"
+                  loading="lazy"
+                  decoding="async">
+              </figure>
             </article>
 
-            <article class="k-line" id="liability">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M16 3 27 7v8c0 6-4.1 10.7-11 14C9.1 25.7 5 21 5 15V7zM11 15.5l3.5 3.5 7-7"/>
+            <article class="s4-card s4-card--icon" id="liability">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M24 5 40 11v11c0 10-7 17-16 21Z"/>
+                <path d="M24 5 8 11v11c0 10 7 17 16 21 9-4 16-11 16-21V11Z"/>
+                <path d="m16 23 5 5 11-11"/>
+                <path class="s4-stroke" d="M12 15Q24 8 36 15"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3>General liability</h3>
                 <p>Premises and operations.</p>
               </div>
             </article>
 
-            <article class="k-line" id="workers-compensation">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <circle cx="12" cy="10" r="5"/>
-                <path d="M3 27v-3a9 9 0 0 1 18 0v3M21 5a5 5 0 0 1 0 10m3 2a8 8 0 0 1 5 7v3"/>
+            <article class="s4-card s4-card--icon" id="workers-compensation">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M8 28C8 17 14 11 24 11s16 6 16 17Z"/>
+                <path d="M5 28h38v5H5Zm4 0c0-8 4-14 11-16m8 0c7 2 11 8 11 16M20 21V9h8v12M15 18v5m18-5v5"/>
+                <path class="s4-stroke" d="M12 36q12 9 24 0"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3>Workers compensation</h3>
                 <p>For employees in New York.</p>
               </div>
             </article>
 
-            <article class="k-line" id="bop">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M5 14v14h22V14M3 12l3-7h20l3 7M3 12a3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0M9 28v-8h6v8m4-8h4v4h-4z"/>
+            <a class="s4-card s4-card--icon" id="bop" href="../business-owners-policy/">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M8 20h32v21H8Z"/>
+                <path d="M8 23v18h32V23M5 17l5-10h28l5 10M5 17h38v2a5 5 0 0 1-9.5 2 5.2 5.2 0 0 1-9.5 0 5.2 5.2 0 0 1-9.5 0A5 5 0 0 1 5 19Zm9.5 0 3-10M24 17V7m9.5 10-3-10"/>
+                <path d="M14 41V28h8v13m5-13h8v7h-8z"/>
               </svg>
-              <div>
-                <h3><a class="k-outbound" href="../business-owners-policy/">Businessowners policy</a></h3>
+              <div class="s4-card__body">
+                <h3>Businessowners policy</h3>
                 <p>Property and liability, for some firms.</p>
               </div>
-            </article>
+            </a>
 
-            <article class="k-line" id="umbrella">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M3 16a13 11 0 0 1 26 0 4 4 0 0 0-6.5 0 4 4 0 0 0-6.5 0 4 4 0 0 0-6.5 0A4 4 0 0 0 3 16ZM16 3v2m0 11v9a3 3 0 0 1-6 0"/>
+            <article class="s4-card s4-card--icon" id="umbrella">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M4 24C7 3 41 3 44 24Q37 18 31 24Q24 18 17 24Q10 18 4 24Z"/>
+                <path d="M4 24C7 3 41 3 44 24Q37 18 31 24Q24 18 17 24Q10 18 4 24ZM24 5v4m0 13v15a5 5 0 0 0 10 0"/>
+                <path class="s4-stroke" d="M17 24q0-10 7-15 7 5 7 15"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3 id="excess">Umbrella and excess</h3>
                 <p>Limits above the policy underneath.</p>
               </div>
             </article>
 
-            <article class="k-line" id="professional">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <rect x="3" y="5" width="26" height="17" rx="2"/>
-                <path d="M11 27h10m-5-5v5M12 12l-3 2 3 2m8-4 3 2-3 2m-3-6-2 8"/>
+            <article class="s4-card s4-card--icon" id="professional">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <rect class="s4-fill" x="8" y="11" width="32" height="19" rx="2"/>
+                <rect x="4" y="7" width="40" height="27" rx="3"/>
+                <path d="M16 41h16m-8-7v7M17 16l-5 5 5 5m14-10 5 5-5 5"/>
+                <path class="s4-stroke" d="m26 14-4 14"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3>Professional and cyber</h3>
                 <p>Offices, and cyber when the form includes it.</p>
               </div>
             </article>
 
-            <article class="k-line" id="builders-risk">
-              <svg class="k-line__mark" aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M3 28h26M8 28V4h5v24M8 4h5l15 7H3l5-7Zm5 0v7m-5 0 5 6-5 5 5 6m10-17v7m0 0a2.5 2.5 0 1 1-2.5 2.5"/>
+            <article class="s4-card s4-card--icon" id="builders-risk">
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path class="s4-fill" d="M11 42V6h8v36Z"/>
+                <path d="M4 42h40M11 42V6h8v36M11 6h8l24 11H4ZM19 6v11m-8 0 8 8-8 8 8 9M35 17v12m0 0a4 4 0 1 1-4 4"/>
+                <path class="s4-stroke" d="M25 17v5h5v-5"/>
               </svg>
-              <div>
+              <div class="s4-card__body">
                 <h3>Builders risk</h3>
                 <p>Property coverage during the job.</p>
               </div>
@@ -209,43 +311,48 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
       </div>
     </section>
 
-    <section class="k-section" id="faq" aria-labelledby="coverage-faq-h">
-      <div class="k-wrap k-split k-split--top k-cover-faq">
-        <div class="k-cover-faq__side">
-          <h2 id="coverage-faq-h">FAQ</h2>
-          <a class="btn k-btn k-arrow" href="../quote/">Get a quote</a>
+    <section class="s4-band s4-band--navy" id="faq" aria-labelledby="coverage-faq-h">
+      <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1440 380" preserveAspectRatio="none">
+        <path d="M0 370Q489 -101 1440 164" stroke="currentColor" stroke-width="1"/>
+        <path d="M0 391Q496 -68 1440 187" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      </svg>
+
+      <div class="s4-wrap s4-guide">
+        <div class="s4-stack s4-cover-faq">
+          <h2 class="s4-title" id="coverage-faq-h" data-s4>FAQ</h2>
+          <a class="s4-btn s4-btn--light" href="../quote/">Get a quote</a>
         </div>
 
-        <div class="k-accordion k-accordion--large">
+        <div class="s4-accordion s4-accordion--large">
           <details open>
             <summary><h3>What insurance does a New York business need?</h3></summary>
             <p>It depends on the business, the lease, and whether there are employees. Most commercial accounts look at property, liability, and workers compensation when there are employees. We read what you have. The policy that is issued controls the coverage.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Do you only work in New York?</h3></summary>
             <p>New York is the home market. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. If an account needs a license we do not hold, we say so before a placement.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Does a businessowners policy include workers compensation?</h3></summary>
             <p>Usually no. A businessowners policy packages property and liability for some smaller firms. Workers compensation, disability benefits, and Paid Family Leave are separate. Whether a firm qualifies depends on the insurer.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Is a certificate the same as coverage?</h3></summary>
             <p>No. A certificate summarizes a policy. It does not add an additional insured or raise a limit. Those changes have to be on the policy.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Do you insure buildings outside New York?</h3></summary>
             <p>The core market is New York. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. A placement still depends on the insurer and on the license.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Can one broker handle the building and the business in it?</h3></summary>
             <p>Often, yes. A mixed-use building and the business in it are usually separate policies. Each policy stands on its own. What each one covers depends on that policy.</p>
           </details>
-          <details open id="personal-faq">
+          <details id="personal-faq" open>
             <summary><h3>What does a personal umbrella policy cover?</h3></summary>
             <p>A personal umbrella adds liability limits above your home, condo, co-op, renters, and auto policies. It pays after the liability limit on the policy underneath is used up, subject to its own terms. Some umbrellas also cover claims such as libel or slander. It does not cover your own home, car, or belongings, and it usually does not cover business activities. What is covered depends on the policy.</p>
           </details>
-          <details open>
+          <details>
             <summary><h3>Do I need certain limits on my home and auto policies before I buy an umbrella?</h3></summary>
             <p>Usually, yes. Insurers often require minimum liability limits on the home and auto policies underneath before they will write an umbrella. The required limits differ by insurer. Send your current declarations pages and we will check them.</p>
           </details>
@@ -297,5 +404,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <script src="../site.js?v=56" defer></script>
 <script src="../v2.js?v=3" defer></script>
 
+<script src="../v4.js?v=1" defer></script>
 </body>
 </html>

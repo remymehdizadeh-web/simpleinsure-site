@@ -71,9 +71,10 @@ if (window.top === window.self) {
   } catch (e) {}
 }
 </script>
-<link rel="stylesheet" href="../v2.css?v=5">
+<link rel="stylesheet" href="../v3.css?v=5">
+<link rel="stylesheet" href="../v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -86,29 +87,82 @@ if (window.top === window.self) {
   <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="card-flow"><header class="page-head"><div class="wrap"><p class="kicker m-only">Request received</p><h1 class="rise"><span class="line"><span>We received it.</span></span></h1><p class="lede" id="thanks-lede">A licensed broker will follow up by phone or email.</p></div></header>
-<script>
-(function () {
-  if (window.top !== window.self) return;
-  var reason = "";
-  try {
-    reason = new URLSearchParams(location.search).get("reason") || sessionStorage.getItem("si_reason") || "";
-    sessionStorage.removeItem("si_reason");
-  } catch (e) {}
-  var lede = document.getElementById("thanks-lede");
-  if (reason === "quote") {
-    var title = document.querySelector("#main h1 .line span");
-    if (title) title.textContent = "Thanks, we'll get back to you with quotes shortly.";
-    if (lede) lede.hidden = true;
-  } else if (reason === "landlord-checkup" || reason === "building-checkup" || /-callback$/.test(reason)) {
-    if (lede) lede.textContent = "A licensed broker will reply the same business day when the request is received before 4 PM ET.";
-  }
-})();
-</script>
-<section class="section" style="padding-top:12px"><div class="wrap prose narrow">
-  <p>Nothing is bound until it is confirmed in writing.</p>
-  <p>To add anything, call <a href="tel:+15162267969">(516) 226-7969</a>, Mon to Fri, 9 to 6 ET.</p>
-</div></section></main>
+<main id="main" class="s4-page card-flow">
+  <style>
+    #main.s4-page .s4-confirm{padding-bottom:var(--s4-space)}
+    #main.s4-page .s4-confirm .s4-media{--s4-ratio:1.2;--s4-position:50% 54%}
+    #main .s4-confirm-check{display:block;width:76px;height:76px;margin-bottom:28px;color:var(--s4-sky)}
+    #main.s4-page .s4-confirm .s4-hero__foot{margin-top:32px;padding:24px 0 0}
+    #main .s4-confirm .s4-hero__foot p{max-width:27em;color:var(--muted)}
+    #main .s4-confirm .s4-phone{color:#fff;text-decoration:underline;text-decoration-color:var(--s4-sky)}
+    @keyframes s4-confirm-tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @media(prefers-reduced-motion:no-preference){
+      #main .s4-confirm-check path{stroke-dasharray:1;animation:s4-confirm-tick .65s var(--s4-ease) .2s backwards}
+    }
+    @media(max-width:800px){
+      #main.s4-page .s4-confirm .s4-media{--s4-ratio:1.75}
+      #main .s4-confirm-check{width:62px;height:62px;margin-bottom:22px}
+    }
+  </style>
+
+  <section class="s4-hero s4-hero--navy s4-hero--compact s4-confirm" aria-labelledby="thanks-h">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1440 480" preserveAspectRatio="none">
+      <path d="M0 426C367 19 1003 -91 1440 172" stroke="currentColor" stroke-width="1"/>
+      <path d="M0 464C411 63 1017 -42 1440 211" stroke="currentColor" stroke-width="1" opacity=".4"/>
+    </svg>
+
+    <div class="s4-wrap s4-split">
+      <div class="s4-hero__copy">
+        <svg class="s4-confirm-check" aria-hidden="true" viewBox="0 0 76 76" fill="none">
+          <circle cx="38" cy="38" r="36" fill="#2D7DD2" fill-opacity=".18" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>
+          <path d="m22 39 11 11 22-24" pathLength="1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <p class="s4-eyebrow">Request received</p>
+        <h1 class="s4-title" id="thanks-h">We received it.</h1>
+
+        <p class="s4-lead" id="thanks-lede">A broker will follow up by phone or email.</p>
+
+        <div class="s4-hero__foot">
+          <p>To add anything, call <a class="s4-phone" href="tel:+15162267969">(516) 226-7969</a>, Mon to Fri, 9 to 6 ET.</p>
+        </div>
+      </div>
+
+      <figure class="s4-media" data-s4="photo">
+        <img
+          src="../photos/home-brownstones-1200.webp"
+          srcset="../photos/home-brownstones-800.webp 800w, ../photos/home-brownstones-1200.webp 1200w, ../photos/home-brownstones-1600.webp 1600w"
+          sizes="(max-width: 800px) 92vw, (max-width: 1350px) 43vw, 560px"
+          width="2000"
+          height="2500"
+          alt="Brownstone homes with front steps and trees along a residential street"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    if (window.top !== window.self) return;
+    var reason = "";
+    try {
+      reason = new URLSearchParams(location.search).get("reason") || sessionStorage.getItem("si_reason") || "";
+      sessionStorage.removeItem("si_reason");
+    } catch (e) {}
+    var lede = document.getElementById("thanks-lede");
+    if (!lede) return;
+    if (reason === "quote") {
+      lede.textContent = "We'll get back to you with quotes.";
+    } else if (reason === "landlord-checkup" || reason === "building-checkup") {
+      lede.textContent = "A broker will follow up about your building.";
+    } else if (/-callback$/.test(reason)) {
+      lede.textContent = "A broker will call you back.";
+    }
+  })();
+  </script>
+</main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
     <div>
@@ -151,5 +205,6 @@ if (window.top === window.self) {
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
 <script src="../v2.js?v=3" defer></script>
+<script src="../v4.js?v=1" defer></script>
 </body>
 </html>

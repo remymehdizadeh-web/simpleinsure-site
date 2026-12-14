@@ -53,9 +53,10 @@ gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
 <script>(function(){var p=location.pathname,i=p.indexOf("/articles/");if(i>=0){location.replace(p.slice(0,i)+"/about/#glossary");}})();</script>
-<link rel="stylesheet" href="v2.css?v=5">
+<link rel="stylesheet" href="v3.css?v=5">
+<link rel="stylesheet" href="v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -68,11 +69,97 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="coverage/">Coverage</a></summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary><a href="who-we-help/">Who we help</a></summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a></details><a href="about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="card-flow"><header class="page-head"><div class="wrap"><p class="kicker m-only">Missing page</p><h1 class="rise"><span class="line"><span>That page is not on this site.</span></span></h1><p class="lede">The address may be old. The pages below are current.</p></div></header><section class="section" style="padding-top:0"><div class="wrap ress">
-      <a href="./"><h3>Home</h3><p>Commercial and personal insurance.</p></a>
-      <a href="quote/"><h3>Policy review</h3><p>A second reading of a current policy.</p></a>
-      <a href="contact/"><h3>Contact</h3><p>Call, or send a note.</p></a>
-    </div></section></main>
+<main id="main" class="s4-page card-flow">
+  <style>
+    #main.s4-page .s4-missing{min-height:0;padding-block:calc(145px + env(safe-area-inset-top)) clamp(60px,7vw,100px)}
+    #main .s4-missing .s4-hero__media{--s4-position:50% 48%}
+    #main .s4-missing.s4-hero--photo::before{background:linear-gradient(90deg,#061A33F2 0%,#0A2540D9 34%,#061A3366 73%,#061A3340),linear-gradient(0deg,#061A33AA,transparent 65%)}
+    #main.s4-page .s4-missing h1.s4-title{font-size:var(--s4-display);max-width:11em}
+    #main.s4-page .s4-recovery .s4-card{background:#fff;min-height:240px}
+    #main.s4-page .s4-recovery .s4-card:is(:hover,:focus-visible){background:var(--s4-navy)}
+    #main.s4-page .s4-recovery h3{font:500 clamp(28px,2.7vw,40px)/1.1 var(--s4-serif);letter-spacing:-.035em}
+    @media(max-width:800px){
+      #main.s4-page .s4-recovery .s4-card{min-height:0;gap:21px}
+    }
+    @media(max-width:640px){
+      #main.s4-page .s4-missing{padding-top:calc(125px + env(safe-area-inset-top))}
+      #main .s4-missing.s4-hero--photo::before{background:linear-gradient(90deg,#061A33E0,#0A25408C),linear-gradient(0deg,#061A33CC,transparent 74%)}
+    }
+  </style>
+
+  <section class="s4-hero s4-hero--photo s4-missing" aria-labelledby="missing-h">
+    <div class="s4-hero__media" aria-hidden="true">
+      <img
+        src="/photos/walkup-facade-1600.webp"
+        srcset="/photos/walkup-facade-800.webp 800w, /photos/walkup-facade-1200.webp 1200w, /photos/walkup-facade-1600.webp 1600w"
+        sizes="100vw"
+        width="2000"
+        height="1334"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async">
+    </div>
+
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1080 360" preserveAspectRatio="none">
+      <path d="M0 359C285 27 712 -59 1080 94" stroke="currentColor" stroke-width="1"/>
+      <path d="M83 360C363 72 740 -12 1080 124" stroke="currentColor" stroke-width="1" opacity=".45"/>
+    </svg>
+
+    <div class="s4-wrap">
+      <div class="s4-hero__copy">
+        <p class="s4-eyebrow">Missing page</p>
+
+        <h1 class="s4-title" id="missing-h">That page is <span class="s4-mark">not on this site.<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
+
+        <p class="s4-lead">The address may be old. The pages below are current.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="s4-band s4-band--tint s4-coverage s4-recovery" aria-label="Page links">
+    <div class="s4-wrap s4-grid s4-grid--3">
+      <a class="s4-card s4-card--icon" href="./" data-s4>
+        <svg aria-hidden="true" viewBox="0 0 48 48">
+          <path class="s4-fill" d="M9 22 24 9l15 13v19H9Z"/>
+          <path d="M4 24 24 6l20 18M9 21v20h30V21M19 41V28h10v13M32 13V8h5v10"/>
+          <path class="s4-stroke" d="M12 26h2m20 0h2"/>
+        </svg>
+        <div class="s4-card__body">
+          <h3>Home</h3>
+          <p>Commercial and personal insurance.</p>
+        </div>
+      </a>
+
+      <a class="s4-card s4-card--icon" href="quote/" data-s4>
+        <svg aria-hidden="true" viewBox="0 0 48 48">
+          <path class="s4-fill" d="M8 5h21l8 8v28H8Z"/>
+          <path d="M19 42H8V5h21l8 8v7M29 5v9h8M14 19h14M14 25h7M14 31h5"/>
+          <circle cx="31" cy="31" r="9"/>
+          <path d="m38 38 6 6"/>
+          <path class="s4-stroke" d="m27 31 3 3 5-6"/>
+        </svg>
+        <div class="s4-card__body">
+          <h3>Policy review</h3>
+          <p>A second reading of a current policy.</p>
+        </div>
+      </a>
+
+      <a class="s4-card s4-card--icon" href="contact/" data-s4>
+        <svg aria-hidden="true" viewBox="0 0 48 48">
+          <rect class="s4-fill" x="5" y="11" width="38" height="27" rx="4"/>
+          <rect x="5" y="11" width="38" height="27" rx="4"/>
+          <path d="m7 14 17 13 17-13M7 36l12-12m22 12L29 24"/>
+          <path class="s4-stroke" d="M7 8Q24-2 41 8"/>
+        </svg>
+        <div class="s4-card__body">
+          <h3>Contact</h3>
+          <p>Call, or send a note.</p>
+        </div>
+      </a>
+    </div>
+  </nav>
+</main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
     <div>
@@ -115,5 +202,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <a class="quote-sticky" href="quote/">Get a quote</a>
 <script src="site.js?v=56" defer></script>
 <script src="v2.js?v=3" defer></script>
+<script src="v4.js?v=1" defer></script>
 </body>
 </html>

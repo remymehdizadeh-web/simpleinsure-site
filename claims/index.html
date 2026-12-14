@@ -43,9 +43,10 @@ gtag('js', new Date());
 gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
-<link rel="stylesheet" href="../v2.css?v=5">
+<link rel="stylesheet" href="../v3.css?v=5">
+<link rel="stylesheet" href="../v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -58,54 +59,164 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="card-flow">
-<header class="page-head fold">
-  <div class="wrap">
-<nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Report a claim</li></ol></nav>
-    <p class="kicker">Claims</p>
-    <h1 class="rise"><span class="line"><span>Report a claim.</span></span></h1>
-    <p class="lede">Call 911 if someone is hurt. Then call the insurer on the policy. Call us and we will help. We do not decide the claim.</p>
-    <div class="cta-row"><a class="btn" href="tel:+15162267969">Call (516) 226-7969</a><a class="fold-call" href="../client-center/">Client center</a></div>
-  </div>
-</header>
-<figure class="page-hero-photo"><img src="../photos/shot-check-1200.webp" srcset="../photos/shot-check-1200.webp 1200w, ../photos/shot-check-2000.webp 2000w" sizes="(max-width: 800px) 100vw, 50vw" alt="A pen and paper on a desk" width="2000" height="1333" fetchpriority="high" decoding="async"></figure>
-<section class="section claim-block" style="padding-top:56px">
-  <div class="wrap claim-split">
-    <div>
-      <h2>What to do</h2>
-      <ol class="steps-plain">
-        <li>If anyone is hurt or in danger, call 911.</li>
-        <li>Call the claim number on the policy or the ID card. A note to us is not notice to the insurance company.</li>
-        <li>Call us at (516) 226-7969, Mon to Fri, 9 to 6 ET. If it is after hours and the loss is urgent, use the insurer claim line first.</li>
-        <li>Write down the date, the address, and what happened. Photos help. Do not write who was at fault.</li>
-        <li>Clients can send the note from the <a href="../client-center/">client center</a>. We help you report it. The insurance company decides whether it is covered, and whether anything is paid.</li>
-      </ol>
+<main id="main" class="s4-page s4-claims card-flow">
+  <style>
+    #main.s4-page .s4-claim-contact{display:grid;gap:15px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+    #main.s4-page .s4-claim-contact>p{color:var(--muted)}
+    #main.s4-page .s4-claim-steps{list-style:none;padding:0;width:100%;counter-reset:s4-claim}
+    #main.s4-page .s4-claim-steps li{position:relative;counter-increment:s4-claim;padding:5px 0 28px 57px;color:var(--muted);min-height:50px}
+    #main.s4-page .s4-claim-steps li::before{content:counter(s4-claim);position:absolute;top:0;left:0;display:grid;place-items:center;width:38px;height:38px;border:1px solid #B9D3EB;border-radius:50%;background:var(--s4-mist);color:var(--s4-action);font:600 15px/1 var(--s4-sans)}
+    #main.s4-page .s4-claim-steps li:not(:last-child)::after{content:"";position:absolute;top:43px;bottom:5px;left:19px;border-left:1px solid #B9D3EB}
+    #main.s4-page .s4-claim-steps li:first-child::before{background:var(--s4-action);border-color:var(--s4-action);color:#fff}
+    #main.s4-page .s4-claim-steps strong{color:var(--ink)}
+    #main.s4-page .s4-claim-steps li:last-child{padding-bottom:4px}
+    #main.s4-page .s4-claim-limits{padding-left:1.2em}
+    #main .s4-claim-limits li+li{margin-top:8px}
+    #main .s4-work-icon{width:58px;height:58px;stroke:var(--s4-sky);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  </style>
+
+  <section class="s4-hero s4-hero--navy" aria-labelledby="claims-h">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1600 470" preserveAspectRatio="none">
+      <path d="M0 453C365 67 1070 -88 1600 224" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M76 470C448 105 1101 -43 1600 259" stroke="currentColor" stroke-width="1" opacity=".4"/>
+    </svg>
+
+    <div class="s4-wrap">
+      <nav class="s4-crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span aria-current="page">Report a claim</span>
+      </nav>
+
+      <div class="s4-split">
+        <div class="s4-hero__copy">
+          <h1 class="s4-title" id="claims-h">Report a <span class="s4-mark">claim.<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
+
+          <p class="s4-lead"><strong>Call 911 if someone is hurt.</strong> Then call the insurer on the policy.</p>
+
+          <div class="s4-claim-contact">
+            <p>Call us and we will help. We do not decide the claim.</p>
+
+            <div class="s4-actions">
+              <a class="s4-btn s4-btn--light" href="tel:+15162267969">Call (516) 226-7969</a>
+              <a class="s4-link" href="../client-center/">Client center</a>
+            </div>
+
+            <p class="s4-small">Mon to Fri, 9 to 6 ET</p>
+          </div>
+        </div>
+
+        <figure class="s4-media" data-s4="photo">
+          <img
+            src="../photos/claim-pen-1200.webp"
+            srcset="../photos/claim-pen-800.webp 800w, ../photos/claim-pen-1200.webp 1200w, ../photos/claim-pen-1600.webp 1600w"
+            sizes="(max-width:800px) 92vw, (max-width:1350px) 44vw, 564px"
+            width="2000"
+            height="1335"
+            alt="A hand completing a paper form with a pen"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async">
+        </figure>
+      </div>
     </div>
-    <div>
-      <h2>Have this ready</h2>
-      <ul class="points">
-        <li>Policy number, if you have it</li>
-        <li>Date and location</li>
-        <li>What was damaged, or who was hurt</li>
-        <li>A police or incident number, if there is one</li>
-        <li>Photos, with Social Security, license, birth date, and bank or card numbers blacked out</li>
-      </ul>
-      <h2 style="margin-top:36px">Workplace injuries</h2>
-      <p class="lede">A workplace injury is reported to the employer and to the workers compensation insurer on the policy. Disability benefits and Paid Family Leave go on those policies, not on the building policy. The insurer decides the claim.</p>
-      <h2 style="margin-top:36px">What we do not do</h2>
-      <ul class="points">
-        <li>We do not promise that a claim will be paid</li>
-        <li>We do not promise a timeline</li>
-        <li>We do not speak for the insurance company</li>
-      </ul>
+  </section>
+
+  <div data-si-reading>
+    <div class="s4-band s4-band--white">
+      <div class="s4-wrap s4-split s4-split--top">
+        <section class="s4-stack" aria-labelledby="claim-steps-h">
+          <h2 class="s4-title" id="claim-steps-h" data-s4>What to do</h2>
+
+          <ol class="s4-claim-steps" role="list">
+            <li><strong>If anyone is hurt or in danger, call 911.</strong></li>
+            <li><strong>Call the claim number on the policy or the ID card.</strong> A note to us is not notice to the insurance company.</li>
+            <li>Call us at <a href="tel:+15162267969">(516) 226-7969</a>, Mon to Fri, 9 to 6 ET. If it is after hours and the loss is urgent, use the insurer claim line first.</li>
+            <li>Write down the date, the address, and what happened. Photos help. Do not write who was at fault.</li>
+            <li>Clients can send the note from the <a href="../client-center/">client center</a>. We help you report it.</li>
+          </ol>
+
+          <div class="s4-accordion">
+            <details>
+              <summary><h2>What we do not do</h2></summary>
+              <div class="s4-answer">
+                <ul class="s4-claim-limits">
+                  <li>We do not promise that a claim will be paid</li>
+                  <li>We do not promise a timeline</li>
+                  <li>We do not speak for the insurance company</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="s4-library__more" aria-labelledby="claim-ready-h" data-s4>
+          <h2 class="s4-title" id="claim-ready-h">Have this ready</h2>
+
+          <ul class="s4-list">
+            <li>Policy number, if you have it</li>
+            <li>Date and location</li>
+            <li>What was damaged, or who was hurt</li>
+            <li>A police or incident number, if there is one</li>
+            <li>Photos, with Social Security, license, birth date, and bank or card numbers blacked out</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="s4-band s4-band--blue" aria-labelledby="workplace-h">
+      <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1600 260" preserveAspectRatio="none">
+        <path d="M0 256C465 30 1080 -74 1600 129" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div class="s4-wrap s4-split">
+        <div class="s4-stack" data-s4>
+          <svg class="s4-work-icon" aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M8 28C8 17 14 11 24 11s16 6 16 17Z" fill="#7CB8F226" stroke="none"/>
+            <path d="M5 28h38v5H5Zm4 0c0-8 4-14 11-16m8 0c7 2 11 8 11 16M20 21V9h8v12M15 18v5m18-5v5"/>
+            <path d="M12 36q12 9 24 0"/>
+          </svg>
+
+          <h2 class="s4-title" id="workplace-h">Workplace injuries</h2>
+        </div>
+
+        <div class="s4-stack" data-s4>
+          <p class="s4-lead">A workplace injury is reported to the employer and to the workers compensation insurer on the policy.</p>
+          <p>Disability benefits and Paid Family Leave go on those policies, not on the building policy. The insurer decides the claim.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="s4-band s4-band--tint">
+      <div class="s4-wrap s4-split s4-split--top s4-library">
+        <section id="faq" aria-labelledby="claims-faq-h">
+          <h2 class="s4-title" id="claims-faq-h" data-s4>FAQ</h2>
+
+          <div class="s4-accordion s4-accordion--large">
+            <details>
+              <summary><h3>If I email SimpleINSURE, is the claim reported?</h3></summary>
+              <p>No. A note to us is not notice to the insurance company. The policy requires the loss to be reported to the insurer. We will help you do that.</p>
+            </details>
+
+            <details>
+              <summary><h3>Who decides if a claim is covered?</h3></summary>
+              <p>The insurance company that issued the policy. We do not decide coverage, and we do not promise payment.</p>
+            </details>
+
+            <details>
+              <summary><h3>What if the loss is happening now?</h3></summary>
+              <p>If anyone is in danger, call 911. Then call the claim number on the policy. Call us at (516) 226-7969, Mon to Fri, 9 to 6 ET.</p>
+            </details>
+          </div>
+        </section>
+
+        <aside class="s4-library__more s4-stack" data-s4>
+          <p class="s4-eyebrow">Client center</p>
+          <p class="s4-lead">A note to us is not notice to the insurance company.</p>
+          <a class="s4-btn s4-btn--primary" href="../client-center/">Send a claim note</a>
+        </aside>
+      </div>
     </div>
   </div>
-</section>
-<section class="section" style="padding-top:0"><div class="wrap prose narrow"><div id="faq">
-<details class="reveal"><summary>If I email SimpleINSURE, is the claim reported?</summary><p>No. A note to us is not notice to the insurance company. The policy requires the loss to be reported to the insurer. We will help you do that.</p></details>
-<details class="reveal"><summary>Who decides if a claim is covered?</summary><p>The insurance company that issued the policy. We do not decide coverage, and we do not promise payment.</p></details>
-<details class="reveal"><summary>What if the loss is happening now?</summary><p>If anyone is in danger, call 911. Then call the claim number on the policy. Call us at (516) 226-7969, Mon to Fri, 9 to 6 ET.</p></details>
-</div><p style="margin-top:28px"><a class="btn" href="../client-center/">Send a claim note</a></p></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
@@ -149,5 +260,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
 <script src="../v2.js?v=3" defer></script>
+<script src="../v4.js?v=1" defer></script>
 </body>
 </html>

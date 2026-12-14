@@ -91,8 +91,9 @@ gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
 <link rel="stylesheet" href="../v3.css?v=5">
+<link rel="stylesheet" href="../v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -105,26 +106,73 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="k-page k-inner k-quote">
-  <div class="k-wrap k-entry">
-    <nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Get a quote</li></ol></nav>
+<main id="main" class="s4-page k-inner k-quote">
+  <style>
+    #main .s4-request .s4-hero__media{opacity:.19;mask-image:linear-gradient(110deg,#000 5%,#0009 47%,transparent 82%)}
+    #main.s4-page .s4-request .s4-split{row-gap:36px}
+    #main .s4-request h1{max-width:8em}
+    #main.s4-page .s4-desk{gap:12px;padding-top:27px;border-top:1px solid var(--line)}
+    #main .s4-desk .s4-actions{gap:2px 22px}
+    #main .s4-desk .s4-small{max-width:28em}
+    #main.s4-page .s4-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 28px;padding:5px;background:var(--s4-mist);border:1px solid var(--s4-line);border-radius:999px}
+    #main.s4-page .s4-switch [role=tab]{display:flex;justify-content:center;align-items:center;min-width:0;min-height:46px;margin:0;padding:10px 6px;border:0;border-radius:999px;font:600 clamp(13px,1.2vw,16px)/1.2 var(--s4-sans);text-align:center;white-space:normal;background:transparent;color:var(--s4-navy);box-shadow:none;transform:none;cursor:pointer}
+    #main .s4-switch [role=tab]::before,#main .s4-switch [role=tab]::after{content:none}
+    #main.s4-page .s4-switch [role=tab][aria-selected=true]{color:#fff;background:var(--s4-navy);box-shadow:0 4px 12px #0A254029}
+    #main .s4-work [role=tabpanel]{min-width:0;margin:0;padding:0}
+    #main .s4-work .s4-small{margin-bottom:18px}
+    @media(min-width:981px){
+      #main .s4-work{grid-area:1/2/3/3}
+      #main .s4-request .s4-split{grid-template-rows:auto 1fr}
+    }
+    @media(prefers-reduced-motion:no-preference){#main .s4-work [role=tabpanel]:not([hidden]){animation:s4-answer .33s var(--s4-ease)}}
+  </style>
 
-    <div class="k-request">
-      <header class="k-request__intro">
-        <p class="k-eyebrow">Start</p>
-        <h1 class="k-hero__title" id="request-h"><span>Get a quote,</span> <span>or send a policy.</span></h1>
-        <p class="k-lead">Pick one. A broker follows up.</p>
-      </header>
+  <section class="s4-hero s4-hero--navy s4-request" aria-labelledby="request-h">
+    <div class="s4-hero__media" aria-hidden="true">
+      <img
+        src="../photos/client-docs-1200.webp"
+        srcset="../photos/client-docs-800.webp 800w, ../photos/client-docs-1200.webp 1200w, ../photos/client-docs-1600.webp 1600w"
+        sizes="100vw"
+        width="2000"
+        height="2674"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async">
+    </div>
 
-      <section class="k-request__work" aria-labelledby="request-h">
-        <div class="pick-row k-switch" role="tablist" aria-label="Start">
-          <button type="button" role="tab" class="broker-card pick lift is-on" id="pick-quote" aria-selected="true" aria-controls="pane-quote">Get a quote</button>
-          <button type="button" role="tab" class="broker-card pick lift" id="pick-review" aria-selected="false" aria-controls="pane-review">Send a policy</button>
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="none">
+      <path d="M0 425C370 39 943 -105 1440 251" stroke="currentColor" stroke-width="1"/>
+      <path d="M0 460C405 68 966 -55 1440 296" stroke="currentColor" stroke-width="1" opacity=".45"/>
+    </svg>
+
+    <div class="s4-wrap">
+      <nav class="s4-crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span aria-current="page">Get a quote</span>
+      </nav>
+
+      <div class="s4-split s4-split--top">
+        <div class="s4-hero__copy">
+          <p class="s4-eyebrow">Start</p>
+
+          <h1 class="s4-title" id="request-h">Get a <span class="s4-mark">quote,<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span> or send a policy.</h1>
+
+          <p class="s4-lead">Pick one. A broker follows up.</p>
         </div>
 
-        <div id="pane-quote" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-quote">
-      <noscript><p class="quiet">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Quote%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
-      <form class="wizard quote-flow" id="quote-form" method="post" data-subject="Quote request" data-subject-exact data-subject-with-name data-line-key="Line" data-final="Send request" data-fallback-email="info@simpleinsure.co" data-require-thanks data-focus-step novalidate>
+        <section class="s4-form s4-work" aria-labelledby="request-h">
+          <div class="pick-row k-switch s4-switch" role="tablist" aria-label="Start">
+            <button type="button" role="tab" class="broker-card pick lift is-on" id="pick-quote" aria-selected="true" aria-controls="pane-quote">Get a quote</button>
+            <button type="button" role="tab" class="broker-card pick lift" id="pick-review" aria-selected="false" aria-controls="pane-review">Send a policy</button>
+          </div>
+
+          <div id="pane-quote" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-quote">
+            <noscript>
+              <p class="quiet s4-small">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Quote%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p>
+            </noscript>
+
+            <form class="wizard quote-flow" id="quote-form" method="post" data-subject="Quote request" data-subject-exact data-subject-with-name data-line-key="Line" data-final="Send request" data-fallback-email="info@simpleinsure.co" data-require-thanks data-focus-step novalidate>
       <input type="hidden" name="reason" id="gq-reason" value="quote" data-field="Request">
       <div class="q-hp" aria-hidden="true"><label for="gq-honey">Leave this empty</label><input id="gq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" value=""></div>
       <p class="progress"><span data-steplabel>Line</span><span data-stepcount>1 of 3</span></p>
@@ -264,12 +312,13 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
         </div>
       </div>
     </form>
-          <p class="quiet">This is a request, not a price. Nothing is bound from this form.</p>
-        </div>
+          </div>
 
-        <div id="pane-review" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-review" hidden>
-          <div class="k-stack k-review">
-        <form class="wizard qf" id="call-back" method="post" data-subject="Policy review call back request" data-subject-exact data-final="Call me back" data-fallback-email="info@simpleinsure.co" novalidate>
+          <div id="pane-review" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-review" hidden>
+            <p class="s4-small">We read it and call you.</p>
+
+            <div class="k-stack k-review">
+              <form class="wizard qf" id="call-back" method="post" data-subject="Policy review call back request" data-subject-exact data-final="Call me back" data-fallback-email="info@simpleinsure.co" novalidate>
   <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Policy%20review%20call%20back%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
   <div data-step="1" data-label="Call back" data-error="Add your name and a phone number so we can call you.">
     <p class="qf-h">Get a quick call back</p>
@@ -293,8 +342,8 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
   </div>
 </form>
-            <div id="desk-review">
-        <form class="wizard qf qf-wide" id="review-form" method="post" enctype="multipart/form-data" data-subject="Policy review" data-subject-exact data-final="Send for a review" data-fallback-email="info@simpleinsure.co" novalidate>
+              <div id="desk-review">
+                <form class="wizard qf qf-wide" id="review-form" method="post" enctype="multipart/form-data" data-subject="Policy review" data-subject-exact data-final="Send for a review" data-fallback-email="info@simpleinsure.co" novalidate>
   <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Policy%20review">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
   <div data-step="1" data-label="Send" data-error="Add your name and a phone number so we can call you.">
     <p class="qf-h">Send the policy for a review</p>
@@ -317,28 +366,30 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
   </div>
 </form>
+              </div>
             </div>
           </div>
-          <p class="quiet">We read it and call you. Nothing is bound until it is confirmed in writing.</p>
-        </div>
-      </section>
+        </section>
 
-      <aside class="k-request__aside" aria-label="Office">
-        <figure class="k-media">
-          <img src="../photos/client-docs-800.webp" srcset="../photos/client-docs-800.webp 800w, ../photos/client-docs-1200.webp 1200w, ../photos/client-docs-1600.webp 1600w" sizes="(max-width: 940px) 120px, (max-width: 1328px) 28vw, 360px" alt="Documents on a clipboard beside a laptop and notebook" width="2000" height="2674" loading="lazy" decoding="async">
-        </figure>
-        <div class="k-request__help">
-          <p class="k-title">Office</p>
-          <a class="k-dial" href="tel:+15162267969">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/></svg>
-            (516) 226-7969
-          </a>
-          <a class="k-text-link" href="mailto:info@simpleinsure.co">info@simpleinsure.co</a>
-          <p class="k-small">Hours Mon to Fri, 9 to 6 ET, by phone, email or appointment</p>
-        </div>
-      </aside>
+        <aside class="s4-stack s4-desk" aria-labelledby="quote-office-h" data-s4>
+          <p class="s4-eyebrow" id="quote-office-h">Office</p>
+
+          <div class="s4-actions">
+            <a class="s4-phone" href="tel:+15162267969">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+              </svg>
+              (516) 226-7969
+            </a>
+
+            <a class="s4-link" href="mailto:info@simpleinsure.co">info@simpleinsure.co</a>
+          </div>
+
+          <p class="s4-small">Hours Mon to Fri, 9 to 6 ET, by phone, email or appointment</p>
+        </aside>
+      </div>
     </div>
-  </div>
+  </section>
 </main>
 <script>
 (function(){
@@ -400,5 +451,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
 <script src="../v2.js?v=3" defer></script>
+<script src="../v4.js?v=1" defer></script>
 </body>
 </html>
