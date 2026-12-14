@@ -11,7 +11,7 @@
 
   body { overflow-x: clip; background: #fff; }
 
-  .wrap { width: calc(100% - 64px); }
+  :root { --gutter: 32px; }
 
   .site-header {
     top: max(12px, env(safe-area-inset-top));
@@ -1178,7 +1178,7 @@ html.motion.js .client-result-grays .result-foot[data-rise]:not(.is-in) {
     line-height: 1.5;
   }
   .field label { font-weight: 600; color: #0a2540; }
-  .quiet, .form-error { color: #3e4854; }
+  .quiet { color: #3e4854; }
   .field input, .field select, .field textarea, input[type="file"] {
     font-size: 16px;
     border-radius: 0;
@@ -1778,7 +1778,12 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
   html.nav-open .call-bar { visibility: hidden; }
 }
 @media (max-width: 380px) {
-  .call-bar .btn, .call-bar .btn-ghost { font-size: 13.5px; padding: 8px 8px; white-space: normal; }
+  .call-bar .btn, .call-bar .btn-ghost {
+    flex: 1 1 auto;
+    font-size: 13px;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
 }
 
 /* Polish loaded last so it wins over earlier phone rules.
@@ -1843,7 +1848,7 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
 
   .call-bar .btn,
   .call-bar .btn-ghost {
-    white-space: normal;
+    white-space: nowrap;
     min-width: 0;
     min-height: 48px;
     height: auto;
@@ -1874,9 +1879,9 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
 
 .btn,a.btn,button.btn,.btn-ghost,.btn-light,.qf-btn,.quote-sticky{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
 
-/* Visual pass on a phone. Warm ground, photo heroes, cards that are not flat white. */
+/* Visual pass on a phone. Cool ground, photo heroes and inset cards. */
 @media (max-width: 768px) {
-  body { background: #f4f0e8; }
+  body { background: var(--paper); }
   body.page-inner main > :not(.page-head):not(.photo-hero) { background: transparent; }
   body.page-inner main > .lines-band { background: #0e1c33; }
   body.page-inner main > .home-cb,
@@ -1894,12 +1899,12 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
   .step-seq li,
   .contact-grid > form,
   .contact-facts {
-    background: #fffdf8;
-    box-shadow: 0 16px 36px rgba(20,16,10,.12);
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(10,37,64,.12);
     border-radius: 20px;
   }
-  .wizard.cb-card, .quote-rebuild .wizard { background: #fffdf8; box-shadow: none; }
-  .cb-layout { width: calc(100% - 32px); padding: 36px 0 48px; }
+  .wizard.cb-card, .quote-rebuild .wizard { background: #fff; box-shadow: none; }
+  .cb-layout { padding: 36px 0 48px; }
   .cb-card { padding: 18px 16px 14px; }
   .who-cards .img-card { min-height: 260px; }
   .step-seq { grid-template-columns: 1fr; }
@@ -1908,7 +1913,7 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
   body.page-home .hero-copy { align-items: flex-start; text-align: left; max-width: none; }
   html:not(.scrolled) body.page-home:not(.nav-open) .bar,
   html:not(.scrolled) body.page-inner:has(.page-head.fold + .page-hero-photo):not(.nav-open) .bar {
-    background: #f7f3ea;
+    background: var(--white);
     color: #1B365D;
   }
   html:not(.scrolled) body.page-home:not(.nav-open) .logo img,
@@ -1916,7 +1921,7 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
 }
 
 @media (max-width: 1023px) {
-  body { background: #f4f0e8; }
+  body { background: var(--paper); }
   .page-head.fold:has(+ .page-hero-photo) {
     background: transparent !important;
     color: #fff;
@@ -1942,7 +1947,7 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background: #fffdf8;
+    background: #fff;
   }
   .feature-card:has(img) img {
     position: relative;
@@ -1952,7 +1957,7 @@ html:not(.scrolled) body.page-inner:has(.photo-hero):not(.nav-open) .m-foot .log
   }
   .feature-card:has(img) span {
     position: relative;
-    background: #fffdf8;
+    background: #fff;
     color: #1B365D;
     padding: 18px 18px 20px;
   }
@@ -1995,6 +2000,10 @@ body{background:#f4f8fc}
 @media (max-width: 800px) {
   .who-grid { grid-template-columns: 1fr 1fr; }
   .who-grid .img-card { min-height: 220px; }
+}
+@media (max-width: 420px) {
+  body.page-home .who-grid .img-card span { padding-inline: 10px; }
+  body.page-home .who-grid .img-card b { font-size: clamp(20px, 6vw, 26px); }
 }
 
 @media (min-width:981px){
