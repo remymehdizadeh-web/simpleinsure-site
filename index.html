@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="mobile.css?v=39">
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="photos/hero-1200.webp" imagesrcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="photos/hero-1200.webp" imagesrcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w" imagesizes="(max-width: 800px) 100vw, 66vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.simpleinsure.co/#agency","name":"SimpleINSURE Brokerage LLC","alternateName":"SimpleINSURE","url":"https://www.simpleinsure.co/","logo":"https://www.simpleinsure.co/img/simpleinsure-wordmark.png","image":"https://www.simpleinsure.co/img/og.png","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","address":{"@type":"PostalAddress","streetAddress":"900 Stewart Ave, Suite 210","addressLocality":"Garden City","addressRegion":"NY","postalCode":"11530","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Manhattan, NY"},{"@type":"City","name":"Brooklyn, NY"},{"@type":"City","name":"Queens, NY"},{"@type":"City","name":"The Bronx, NY"},{"@type":"City","name":"Staten Island, NY"},{"@type":"AdministrativeArea","name":"Nassau County, NY"},{"@type":"AdministrativeArea","name":"Suffolk County, NY"}],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-516-226-7969","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00","timeZone":"America/New_York"}},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"New York property and casualty insurance broker license","identifier":"BR-1984615","recognizedBy":{"@type":"GovernmentOrganization","name":"New York State Department of Financial Services"}},"knowsAbout":["Commercial property insurance","General liability insurance","Mixed-use building insurance","Landlord insurance","Apartment building insurance","Builders risk insurance","Businessowners policy","Workers compensation insurance","Commercial umbrella insurance","Restaurant insurance","Professional liability insurance","Cyber liability insurance","Homeowners insurance","Personal umbrella insurance"]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What insurance does a New York business need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the business, the lease, and whether there are employees. Most commercial accounts look at property, liability, and workers compensation when there are employees. We read what you have. The policy that is issued controls the coverage."}},{"@type":"Question","name":"Do you only work in New York?","acceptedAnswer":{"@type":"Answer","text":"New York is the home market. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. If an account needs a license we do not hold, we say so before a placement."}},{"@type":"Question","name":"Is a certificate the same as coverage?","acceptedAnswer":{"@type":"Answer","text":"No. A certificate summarizes a policy. It does not add an additional insured or raise a limit. Those changes have to be on the policy."}}]}</script>
 
@@ -56,91 +56,82 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 </script>
 <link rel="stylesheet" href="v3.css?v=5">
 <link rel="stylesheet" href="v4.css?v=1">
+<link rel="stylesheet" href="v5.css?v=1">
 </head>
 <body class="page-home v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="./" aria-label="SimpleINSURE home"><img src="simpleinsure-wordmark.png" alt="SimpleINSURE" width="1684" height="360"></a>
-    <nav class="nav-desk" aria-label="Primary"><div class="drop mega"><a class="nav-top" href="coverage/">Coverage</a><div class="mega-panel" id="menu-coverage" role="region" aria-label="Coverage"><div class="mega-grid mega-slim"><div><a href="real-estate-program/"><b>Real Estate Program</b></a><a href="coverage/#property"><b>Property</b></a><a href="coverage/#liability"><b>General liability</b></a><a href="coverage/#workers-compensation"><b>Workers compensation</b></a><a href="coverage/#personal"><b>Personal</b></a><a href="coverage/"><b>All coverage</b></a></div></div></div></div><div class="drop mega"><a class="nav-top" href="who-we-help/">Who we help</a><div class="mega-panel" id="menu-who" role="region" aria-label="Who we help"><div class="mega-grid mega-slim"><div><a href="real-estate-program/"><b>Real estate owners</b></a><a href="new-york-contractor-insurance/"><b>Contractors</b></a><a href="new-york-restaurant-insurance/"><b>Restaurants</b></a><a href="coverage/#personal"><b>Personal</b></a><a href="new-york-building-insurance/"><b>NYC buildings</b></a></div></div></div></div><a href="about/">About</a></nav>
+    <nav class="nav-desk" aria-label="Primary"><div class="drop mega"><a class="nav-top" href="coverage/">Coverage</a><div class="mega-panel" id="menu-coverage" role="region" aria-label="Coverage"><div class="mega-grid mega-slim"><div><a href="real-estate-program/"><b>Real Estate Program</b></a><a href="coverage/#property"><b>Property</b></a><a href="coverage/#liability"><b>General liability</b></a><a href="coverage/#workers-compensation"><b>Workers compensation</b></a><a href="coverage/#personal"><b>Personal</b></a><a href="coverage/"><b>All coverage</b></a></div></div></div></div><div class="drop mega"><a class="nav-top" href="who-we-help/">Who we help</a><div class="mega-panel" id="menu-who" role="region" aria-label="Who we help"><div class="mega-grid mega-slim"><div><a href="real-estate-program/"><b>Real estate owners</b></a><a href="new-york-contractor-insurance/"><b>Contractors</b></a><a href="new-york-restaurant-insurance/"><b>Restaurants</b></a><a href="coverage/#personal"><b>Personal</b></a><a href="new-york-building-insurance/"><b>NYC buildings</b></a></div></div></div></div><a href="guides/">Guides</a><a href="claims/">Claims</a><a href="about/">About</a></nav>
     <div class="nav-actions"><a class="phone-full" href="tel:+15162267969">(516) 226-7969</a><a class="btn btn-sm" href="quote/">Get a quote</a><button class="nav-btn" type="button" aria-expanded="false" aria-controls="sheet"><span class="nav-ic" aria-hidden="true"></span><span class="sr">Menu</span></button></div>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><details><summary><a href="coverage/">Coverage</a></summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary><a href="who-we-help/">Who we help</a></summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a></details><a href="about/">About</a></nav>
+  <nav aria-label="Mobile"><details><summary><a href="coverage/">Coverage</a></summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary><a href="who-we-help/">Who we help</a></summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a></details><a href="guides/">Guides</a><a href="claims/">Claims</a><a href="about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="s4-page s4-home">
+<main id="main" class="s4-page s4-home k-page k-home">
 
   <!-- 01. The brokerage -->
 
-  <section class="s4-hero s4-hero--photo" aria-labelledby="home-h">
-    <div class="s4-hero__media" aria-hidden="true">
-      <img
-        src="photos/hero-1600.webp"
-        srcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w"
-        sizes="100vw"
-        width="1600"
-        height="1067"
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        decoding="async">
-    </div>
+  <section class="k-hero" aria-labelledby="home-h">
+    <div class="k-wrap">
 
-    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1080 420" preserveAspectRatio="none">
-      <path d="M1 419C263 95 681 4 1081 128" stroke="currentColor" stroke-width="1"/>
-      <path d="M90 420C325 137 709 50 1081 151" stroke="currentColor" stroke-width="1" opacity=".4"/>
-    </svg>
+      <div class="k-hero__grid">
+        <div class="k-hero__copy">
+          <p class="k-eyebrow">SimpleINSURE</p>
 
-    <div class="s4-wrap">
-      <div class="s4-hero__copy">
-        <p class="s4-eyebrow">SimpleINSURE</p>
+          <h1 class="k-hero__title" id="home-h"><span>Personal and</span> <span>commercial</span> <span>insurance.</span></h1>
 
-        <h1 class="s4-title" id="home-h"><span>Personal and</span> <span>commercial</span> <span class="s4-mark">insurance.<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
+          <p class="k-lead">Real estate is the specialty. Straight answers, no runaround.</p>
 
-        <p class="s4-lead">Real estate is the specialty. Straight answers, no runaround.</p>
+          <div class="k-actions k-hero__actions">
+            <a class="btn k-btn k-arrow" href="quote/">Get a quote</a>
+            <a class="k-dial" href="tel:+15162267969">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+              </svg>
+              (516) 226-7969
+            </a>
+            <a class="k-text-link" href="#call-back">Request a callback</a>
+          </div>
+        </div>
 
-        <div class="s4-actions">
-          <a class="s4-btn s4-btn--light" href="quote/">Get a quote</a>
-
-          <a class="s4-phone" href="tel:+15162267969">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
-            </svg>
-            (516) 226-7969
+        <div class="k-hero__art">
+          <div class="k-media k-hero__photo">
+            <img src="photos/hero-1200.webp" srcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 66vw" alt="Tall glass office towers seen from street level" width="1600" height="1067" fetchpriority="high" decoding="async">
+          </div>
+          <a class="k-hero__caption" href="real-estate-program/">
+            <b class="k-outbound">Real Estate Program</b>
+            <small>Apartments, mixed-use, and rentals.</small>
           </a>
-
-          <a class="s4-callback" href="#call-back">Request a callback</a>
         </div>
       </div>
 
-      <div class="s4-hero__foot">
-        <ul class="s4-chips" aria-label="SimpleINSURE">
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M4 20h16M6 17V9m4 8V9m4 8V9m4 8V9M3 6l9-4 9 4v1H3z"/>
-            </svg>
-            Independent broker
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/>
-              <circle cx="12" cy="10" r="2.7"/>
-            </svg>
-            New York and Long Island
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 7v5l3.5 2"/>
-            </svg>
-            Mon to Fri, 9 to 6 ET
-          </li>
-        </ul>
+      <ul class="k-trust" aria-label="SimpleINSURE">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 20h16M6 17V9m4 8V9m4 8V9m4 8V9M3 6l9-4 9 4v1H3z"/>
+          </svg>
+          Independent broker
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.7"/>
+          </svg>
+          New York and Long Island
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3.5 2"/>
+          </svg>
+          Mon to Fri, 9 to 6 ET
+        </li>
+      </ul>
 
-        <a class="s4-link" href="real-estate-program/">Real Estate Program</a>
-      </div>
     </div>
   </section>
 
