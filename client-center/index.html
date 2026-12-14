@@ -52,9 +52,10 @@ gtag('js', new Date());
 gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
-<link rel="stylesheet" href="../v2.css?v=5">
+<link rel="stylesheet" href="../v3.css?v=5">
+<link rel="stylesheet" href="../v4.css?v=1">
 </head>
-<body class="page-inner">
+<body class="page-inner v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -67,59 +68,191 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main">
-<header class="page-head fold">
-  <div class="wrap">
-<nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Client Center</li></ol></nav>
-    <p class="kicker">Client center</p>
-    <h1>Already a client?</h1>
-    <p class="lede">Certificates, ID cards, changes, claims, bills, and renewals.</p>
-    <div class="cta-row"><a class="btn" href="tel:+15162267969">Call (516) 226-7969</a><a class="fold-call" href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
-    <p class="lp-hours">Mon to Fri, 9 to 6 ET</p>
+<main id="main" class="s4-page s4-client-center">
+  <style>
+    #main.s4-page .s4-service-hero .s4-card--photo{min-height:clamp(310px,27vw,390px);border-top-left-radius:clamp(72px,8vw,120px)}
+    #main.s4-page .s4-service-hero .s4-card--photo::before{background:linear-gradient(0deg,#061A33FA,#061A33AA 36%,#0A254014 85%)}
+    #main.s4-page .s4-service-hours{margin-top:14px}
+    #main.s4-page .s4-requests .s4-card--icon{justify-content:flex-start;gap:24px}
+    #main.s4-page .s4-requests .s4-card__body{gap:10px}
+    #main.s4-page .s4-requests .s4-card--icon b{min-height:0}
+    #main.s4-page .s4-service-contact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+    #main.s4-page .s4-service-contact .s4-phone{font-size:clamp(21px,2vw,28px)}
+    @media(max-width:640px){
+      #main.s4-page .s4-requests{grid-template-columns:minmax(0,1fr)}
+      #main.s4-page .s4-requests .s4-card--icon{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;min-height:0;gap:15px;padding:24px 20px}
+      #main.s4-page .s4-requests .s4-card--icon>svg{width:40px;height:40px}
+      #main.s4-page .s4-requests .s4-card--icon b{font-size:25px;padding-right:23px}
+      #main.s4-page .s4-requests .s4-card--icon::after{top:28px;right:17px}
+      #main.s4-page .s4-requests .s4-card__body small{font-size:15px}
+      #main.s4-page .s4-service-hero .s4-card--photo{min-height:280px}
+    }
+  </style>
+
+  <section class="s4-hero s4-hero--navy s4-hero--compact s4-service-hero" aria-labelledby="client-h">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1600 420" preserveAspectRatio="none">
+      <path d="M0 413C368 79 1003 -90 1600 198" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M116 420C473 119 1076 -42 1600 238" stroke="currentColor" stroke-width="1" opacity=".42"/>
+    </svg>
+
+    <div class="s4-wrap">
+      <nav class="s4-crumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span aria-current="page">Client Center</span>
+      </nav>
+
+      <div class="s4-split">
+        <div class="s4-hero__copy">
+          <h1 class="s4-title" id="client-h">Already a <span class="s4-mark">client?<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
+
+          <p class="s4-lead">Certificates, ID cards, changes, claims, bills, and renewals.</p>
+
+          <div class="s4-actions">
+            <a class="s4-btn s4-btn--light" href="https://customerservice.agentinsure.com/EzlynxCustomerService/simpleinsure/Account/LogIn">Client login</a>
+
+            <a class="s4-phone" href="tel:+15162267969">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+              </svg>
+              Call (516) 226-7969
+            </a>
+          </div>
+
+          <p class="s4-small s4-service-hours">Mon to Fri, 9 to 6 ET</p>
+        </div>
+
+        <a class="s4-card s4-card--photo" href="../claims/" data-s4="photo">
+          <img
+            src="../photos/client-docs-1200.webp"
+            srcset="../photos/client-docs-800.webp 800w, ../photos/client-docs-1200.webp 1200w, ../photos/client-docs-1600.webp 1600w"
+            sizes="(max-width:800px) 92vw, (max-width:1350px) 44vw, 564px"
+            width="2000"
+            height="2674"
+            alt="Documents on a clipboard beside a laptop and notebook"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async">
+          <span class="s4-card__body">
+            <b>Report a claim</b>
+            <small>For a loss in progress, call your insurer's claim line.</small>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div data-si-reading>
+    <section class="s4-band s4-band--tint s4-coverage" aria-labelledby="requests-h">
+      <div class="s4-wrap">
+        <div class="s4-head" data-s4>
+          <h2 class="s4-title" id="requests-h">Email a request</h2>
+          <a class="s4-link" href="mailto:info@simpleinsure.co">info@simpleinsure.co</a>
+        </div>
+
+        <div class="s4-grid s4-grid--3 s4-matrix s4-requests" data-s4>
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co?subject=Certificate%20request">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M9 6h22l7 8v26H9Z"/>
+              <path d="M23 41H9V6h21l8 8v9M30 6v9h8M15 18h9m-9 6h7M15 30h4"/>
+              <circle cx="33" cy="31" r="8"/>
+              <path d="m29 38-2 6 6-3 6 3-2-6m-7-7 2 2 4-4"/>
+              <path class="s4-stroke" d="M14 13Q19 10 25 12"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Request a certificate</b>
+              <small>Who it's for and when you need it.</small>
+              <small>We issue a certificate when the policy allows it. If it doesn't, we tell you.</small>
+            </span>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co?subject=ID%20card%20request">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <rect class="s4-fill" x="5" y="11" width="38" height="27" rx="4"/>
+              <rect x="5" y="11" width="38" height="27" rx="4"/>
+              <path d="M5 18h38M28 24h9m-9 5h9m-9 5h5"/>
+              <circle cx="16" cy="25" r="3"/>
+              <path d="M10 34c0-3 2-5 6-5s6 2 6 5Z"/>
+              <path class="s4-stroke" d="M10 8Q23 1 38 8"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Request ID cards</b>
+              <small>Auto ID cards for your business vehicles.</small>
+            </span>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co?subject=Policy%20change">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M8 6h23v34H8Z"/>
+              <path d="M24 41H8V6h23v12M14 14h11m-11 6h9m-9 6h5"/>
+              <path d="m24 39 2-8 13-13a3 3 0 0 1 4 4L30 35Zm12-18 4 4M26 31l4 4"/>
+              <path class="s4-stroke" d="M30 42h13"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Policy change</b>
+              <small>A vehicle, a driver, a location, or payroll.</small>
+              <small>Nothing changes on your policy until we confirm it in writing.</small>
+            </span>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M5 17h38l-4 23H9Z"/>
+              <path d="M7 29V11a2 2 0 0 1 2-2h11l5 5h14a2 2 0 0 1 2 2v4M5 20h38l-4 20H9Z"/>
+              <path d="M16 27h16m-16 6h11"/>
+              <path class="s4-stroke" d="M9 6Q21 1 32 6"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Documents</b>
+              <small>Your policy, forms, and endorsements.</small>
+            </span>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co?subject=Billing%20question">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M10 5h28v38l-5-3-5 3-4-3-5 3-5-3-4 3Z"/>
+              <path d="M10 5h28v38l-5-3-5 3-4-3-5 3-5-3-4 3ZM16 12h16m-16 6h7m5 0h4M16 24h7m5 0h4M16 31h16"/>
+              <path class="s4-stroke" d="M16 35h7"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Billing question</b>
+              <small>Most premiums are paid to the insurance company. We can send the pay link.</small>
+              <small>If we bill you, the invoice comes from SimpleINSURE Brokerage LLC and says where to pay.</small>
+            </span>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="mailto:info@simpleinsure.co?subject=Renewal%20or%20cancellation">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M7 18h34v22H7Z"/>
+              <path d="M7 12a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3ZM7 18h34M15 5v8M33 5v8"/>
+              <path d="M14 25h3m6 0h3m6 0h3m-21 7h3m6 0h3"/>
+              <path class="s4-stroke" d="m30 33 2 2 5-6"/>
+            </svg>
+            <span class="s4-card__body">
+              <b>Renewal or cancellation</b>
+              <small>A date coming up, or a policy you may end.</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
-</header>
-<section class="section">
-  <div class="wrap cc-services">
-    <a href="mailto:info@simpleinsure.co?subject=Certificate%20request">
-      <b>Request a certificate</b>
-      <span>Who it&#x27;s for and when you need it.</span>
-      <p>We issue a certificate when the policy allows it. If it doesn't, we tell you.</p>
-    </a>
-    <a href="mailto:info@simpleinsure.co?subject=ID%20card%20request">
-      <b>Request ID cards</b>
-      <span>Auto ID cards for your business vehicles.</span>
-    </a>
-    <a href="mailto:info@simpleinsure.co?subject=Policy%20change">
-      <b>Policy change</b>
-      <span>A vehicle, a driver, a location, or payroll.</span>
-      <p>Your policy, forms, and endorsements.</p>
-      <p>Nothing changes on your policy until we confirm it in writing.</p>
-    </a>
-    <a href="mailto:info@simpleinsure.co">
-      <b>Documents</b>
-      <span>Certificates, ID cards, changes, claims, bills, and renewals.</span>
-    </a>
-    <a href="../claims/">
-      <b>Report a claim</b>
-      <span>For a loss in progress, call your insurer's claim line.</span>
-    </a>
-    <a href="mailto:info@simpleinsure.co?subject=Billing%20question">
-      <b>Billing question</b>
-      <span>Most premiums are paid to the insurance company. We can send the pay link.</span>
-      <p>Most premiums are paid to the insurance company, and we can send the pay link. If we bill you, the invoice comes from SimpleINSURE Brokerage LLC and says where to pay.</p>
-    </a>
-    <a href="mailto:info@simpleinsure.co?subject=Renewal%20or%20cancellation">
-      <b>Renewal or cancellation</b>
-      <span>A date coming up, or a policy you may end.</span>
-    </a>
+
+  <div class="s4-band s4-band--blue s4-band--compact">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1600 170" preserveAspectRatio="none">
+      <path d="M0 167C442 31 1115 -76 1600 106" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <div class="s4-wrap s4-service-contact" data-s4>
+      <a class="s4-phone" href="tel:+15162267969">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+        </svg>
+        Call (516) 226-7969
+      </a>
+
+      <a class="s4-btn s4-btn--light" href="../quote/">Get a quote</a>
+    </div>
   </div>
-</section>
-<section class="section cc-contact">
-  <div class="wrap">
-    <p>Nothing changes on your policy until we confirm it in writing.</p>
-    <p class="cta-row"><a class="btn" href="tel:+15162267969">Call (516) 226-7969</a><a class="btn-ghost" href="../quote/">Get a quote</a><a href="https://customerservice.agentinsure.com/EzlynxCustomerService/simpleinsure/Account/LogIn">Client login</a></p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
@@ -163,5 +296,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
 <script src="../v2.js?v=3" defer></script>
+<script src="../v4.js?v=1" defer></script>
 </body>
 </html>

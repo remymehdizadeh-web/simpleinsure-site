@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="mobile.css?v=39">
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="photos/brownstone-street-1200.webp" imagesrcset="photos/brownstone-street-800.webp 800w, photos/brownstone-street-1200.webp 1200w, photos/brownstone-street-1600.webp 1600w" imagesizes="(max-width: 800px) 100vw, 66vw" fetchpriority="high">
+<link rel="preload" as="image" href="photos/hero-1200.webp" imagesrcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.simpleinsure.co/#agency","name":"SimpleINSURE Brokerage LLC","alternateName":"SimpleINSURE","url":"https://www.simpleinsure.co/","logo":"https://www.simpleinsure.co/img/simpleinsure-wordmark.png","image":"https://www.simpleinsure.co/img/og.png","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","address":{"@type":"PostalAddress","streetAddress":"900 Stewart Ave, Suite 210","addressLocality":"Garden City","addressRegion":"NY","postalCode":"11530","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Manhattan, NY"},{"@type":"City","name":"Brooklyn, NY"},{"@type":"City","name":"Queens, NY"},{"@type":"City","name":"The Bronx, NY"},{"@type":"City","name":"Staten Island, NY"},{"@type":"AdministrativeArea","name":"Nassau County, NY"},{"@type":"AdministrativeArea","name":"Suffolk County, NY"}],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-516-226-7969","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00","timeZone":"America/New_York"}},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"New York property and casualty insurance broker license","identifier":"BR-1984615","recognizedBy":{"@type":"GovernmentOrganization","name":"New York State Department of Financial Services"}},"knowsAbout":["Commercial property insurance","General liability insurance","Mixed-use building insurance","Landlord insurance","Apartment building insurance","Builders risk insurance","Businessowners policy","Workers compensation insurance","Commercial umbrella insurance","Restaurant insurance","Professional liability insurance","Cyber liability insurance","Homeowners insurance","Personal umbrella insurance"]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What insurance does a New York business need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the business, the lease, and whether there are employees. Most commercial accounts look at property, liability, and workers compensation when there are employees. We read what you have. The policy that is issued controls the coverage."}},{"@type":"Question","name":"Do you only work in New York?","acceptedAnswer":{"@type":"Answer","text":"New York is the home market. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. If an account needs a license we do not hold, we say so before a placement."}},{"@type":"Question","name":"Is a certificate the same as coverage?","acceptedAnswer":{"@type":"Answer","text":"No. A certificate summarizes a policy. It does not add an additional insured or raise a limit. Those changes have to be on the policy."}}]}</script>
 
@@ -55,8 +55,9 @@ gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
 <link rel="stylesheet" href="v3.css?v=5">
+<link rel="stylesheet" href="v4.css?v=1">
 </head>
-<body class="page-home">
+<body class="page-home v4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
@@ -69,188 +70,312 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   <nav aria-label="Mobile"><details><summary><a href="coverage/">Coverage</a></summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary><a href="who-we-help/">Who we help</a></summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a></details><a href="about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main" class="k-page k-home">
+<main id="main" class="s4-page s4-home">
 
   <!-- 01. The brokerage -->
 
-  <section class="k-hero" aria-labelledby="home-h">
-    <div class="k-wrap">
+  <section class="s4-hero s4-hero--photo" aria-labelledby="home-h">
+    <div class="s4-hero__media" aria-hidden="true">
+      <img
+        src="photos/hero-1600.webp"
+        srcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w"
+        sizes="100vw"
+        width="1600"
+        height="1067"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async">
+    </div>
 
-      <div class="k-hero__grid">
-        <div class="k-hero__copy">
-          <p class="k-eyebrow">SimpleINSURE</p>
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1080 420" preserveAspectRatio="none">
+      <path d="M1 419C263 95 681 4 1081 128" stroke="currentColor" stroke-width="1"/>
+      <path d="M90 420C325 137 709 50 1081 151" stroke="currentColor" stroke-width="1" opacity=".4"/>
+    </svg>
 
-          <h1 class="k-hero__title" id="home-h"><span>Personal and</span> <span>commercial</span> <span>insurance.</span></h1>
+    <div class="s4-wrap">
+      <div class="s4-hero__copy">
+        <p class="s4-eyebrow">SimpleINSURE</p>
 
-          <p class="k-lead">Real estate is the specialty. Straight answers, no runaround.</p>
+        <h1 class="s4-title" id="home-h"><span>Personal and</span> <span>commercial</span> <span class="s4-mark">insurance.<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h1>
 
-          <div class="k-actions k-hero__actions">
-            <a class="btn k-btn k-arrow" href="quote/">Get a quote</a>
-            <a class="k-dial" href="tel:+15162267969">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
-              </svg>
-              (516) 226-7969
-            </a>
-            <a class="k-text-link" href="#call-back">Request a callback</a>
-          </div>
-        </div>
+        <p class="s4-lead">Real estate is the specialty. Straight answers, no runaround.</p>
 
-        <div class="k-hero__art">
-          <div class="k-media k-hero__photo">
-            <img src="photos/brownstone-street-1200.webp" srcset="photos/brownstone-street-800.webp 800w, photos/brownstone-street-1200.webp 1200w, photos/brownstone-street-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 66vw" alt="A tree-lined Brooklyn street with brownstone stoops and parked cars" width="2000" height="1332" fetchpriority="high" decoding="async">
-          </div>
-          <a class="k-hero__caption" href="real-estate-program/">
-            <b class="k-outbound">Real Estate Program</b>
-            <small>Apartments, mixed-use, and rentals.</small>
+        <div class="s4-actions">
+          <a class="s4-btn s4-btn--light" href="quote/">Get a quote</a>
+
+          <a class="s4-phone" href="tel:+15162267969">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
+            </svg>
+            (516) 226-7969
           </a>
+
+          <a class="s4-callback" href="#call-back">Request a callback</a>
         </div>
       </div>
 
-      <ul class="k-trust" aria-label="SimpleINSURE">
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4 20h16M6 17V9m4 8V9m4 8V9m4 8V9M3 6l9-4 9 4v1H3z"/>
-          </svg>
-          Independent broker
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/>
-            <circle cx="12" cy="10" r="2.7"/>
-          </svg>
-          New York and Long Island
-        </li>
-        <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 7v5l3.5 2"/>
-          </svg>
-          Mon to Fri, 9 to 6 ET
-        </li>
-      </ul>
+      <div class="s4-hero__foot">
+        <ul class="s4-chips" aria-label="SimpleINSURE">
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 20h16M6 17V9m4 8V9m4 8V9m4 8V9M3 6l9-4 9 4v1H3z"/>
+            </svg>
+            Independent broker
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.7"/>
+            </svg>
+            New York and Long Island
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3.5 2"/>
+            </svg>
+            Mon to Fri, 9 to 6 ET
+          </li>
+        </ul>
 
+        <a class="s4-link" href="real-estate-program/">Real Estate Program</a>
+      </div>
     </div>
   </section>
 
   <div data-si-reading>
 
-    <!-- 02. Who we help and what we insure -->
+    <!-- 02. The real estate specialty and other practices -->
 
-    <section class="k-section k-practices" aria-labelledby="who-h">
-      <div class="k-wrap">
+    <section class="s4-band s4-band--navy s4-practices" aria-labelledby="who-h">
+      <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <path d="M-8 413C405 -27 1008 -94 1448 202" stroke="currentColor" stroke-width="1"/>
+      </svg>
 
-        <div class="k-head">
-          <h2 id="who-h">Who we help</h2>
+      <div class="s4-wrap">
+        <div class="s4-head" data-s4>
+          <h2 id="who-h" class="s4-title">Who we help</h2>
           <p>Personal and commercial, many industries.</p>
         </div>
 
-        <div class="k-grid k-grid--4">
-          <a class="k-card k-practice" href="real-estate-program/" data-si-enter>
-            <div class="k-media">
-              <img src="photos/walkup-facade-800.webp" srcset="photos/walkup-facade-800.webp 800w, photos/walkup-facade-1200.webp 1200w, photos/walkup-facade-1600.webp 1600w" sizes="(max-width: 640px) 28vw, (max-width: 980px) 44vw, (max-width: 1328px) 22vw, 282px" alt="Fire escapes crossing the brick facade of a New York walk-up" width="2000" height="1334" loading="lazy" decoding="async">
-            </div>
-            <div class="k-card__body">
-              <b class="k-card__title">Real estate owners</b>
+        <div class="s4-practices__grid">
+          <a class="s4-card s4-card--photo" href="real-estate-program/" data-s4="photo">
+            <img
+              src="photos/brownstone-street-1200.webp"
+              srcset="photos/brownstone-street-800.webp 800w, photos/brownstone-street-1200.webp 1200w, photos/brownstone-street-1600.webp 1600w"
+              sizes="(max-width: 800px) 100vw, 66vw"
+              alt="A tree-lined Brooklyn street with brownstone stoops and parked cars"
+              width="2000"
+              height="1332"
+              loading="lazy"
+              decoding="async">
+            <span class="s4-card__body">
+              <b>Real estate owners</b>
               <small>Apartments, mixed-use, and rentals.</small>
-            </div>
+            </span>
           </a>
 
-          <a class="k-card k-practice" href="coverage/#restaurants" data-si-enter>
-            <div class="k-media">
-              <img src="photos/deli-corner-800.webp" srcset="photos/deli-corner-800.webp 800w, photos/deli-corner-1200.webp 1200w, photos/deli-corner-1600.webp 1600w" sizes="(max-width: 640px) 28vw, (max-width: 980px) 44vw, (max-width: 1328px) 22vw, 282px" alt="A deli and grocery storefront on a New York street corner" width="2000" height="2742" loading="lazy" decoding="async">
-            </div>
-            <div class="k-card__body">
-              <b class="k-card__title">Restaurants and retail</b>
+          <a class="s4-card s4-card--glass" href="coverage/#restaurants" data-s4>
+            <span class="s4-media" style="--s4-position:48% 56%">
+              <img
+                src="photos/nyc-dining-800.webp"
+                srcset="photos/nyc-dining-800.webp 800w, photos/nyc-dining-1200.webp 1200w, photos/nyc-dining-1600.webp 1600w"
+                sizes="(max-width: 900px) 26vw, 165px"
+                width="1600"
+                height="1067"
+                alt=""
+                loading="lazy"
+                decoding="async">
+            </span>
+            <span class="s4-card__body">
+              <b>Restaurants and retail</b>
               <small>Restaurants, cafes, and delis.</small>
-            </div>
+            </span>
           </a>
 
-          <a class="k-card k-practice" href="coverage/#contractors" data-si-enter>
-            <div class="k-media">
-              <img src="photos/contractor-street-800.webp" srcset="photos/contractor-street-800.webp 800w, photos/contractor-street-1200.webp 1200w, photos/contractor-street-1600.webp 1600w" sizes="(max-width: 640px) 28vw, (max-width: 980px) 44vw, (max-width: 1328px) 22vw, 282px" alt="Contractors in orange safety clothing working on a city street" width="2000" height="1334" loading="lazy" decoding="async">
-            </div>
-            <div class="k-card__body">
-              <b class="k-card__title">Contractors</b>
+          <a class="s4-card s4-card--glass" href="coverage/#contractors" data-s4 style="--s4-delay:70ms">
+            <span class="s4-media" style="--s4-position:76% 51%">
+              <img
+                src="photos/contractor-street-800.webp"
+                srcset="photos/contractor-street-800.webp 800w, photos/contractor-street-1200.webp 1200w, photos/contractor-street-1600.webp 1600w"
+                sizes="(max-width: 900px) 26vw, 165px"
+                alt="Contractors in orange safety clothing working on a city street"
+                width="2000"
+                height="1334"
+                loading="lazy"
+                decoding="async">
+            </span>
+            <span class="s4-card__body">
+              <b>Contractors</b>
               <small>Trades and general contractors.</small>
-            </div>
+            </span>
           </a>
 
-          <a class="k-card k-practice" href="coverage/#personal" data-si-enter>
-            <div class="k-media">
-              <img src="photos/home-brownstones-800.webp" srcset="photos/home-brownstones-800.webp 800w, photos/home-brownstones-1200.webp 1200w, photos/home-brownstones-1600.webp 1600w" sizes="(max-width: 640px) 28vw, (max-width: 980px) 44vw, (max-width: 1328px) 22vw, 282px" alt="Brownstone homes with front steps and trees along a residential street" width="2000" height="2500" loading="lazy" decoding="async">
-            </div>
-            <div class="k-card__body">
-              <b class="k-card__title">Personal</b>
+          <a class="s4-card s4-card--glass" href="coverage/#personal" data-s4 style="--s4-delay:140ms">
+            <span class="s4-media" style="--s4-position:48% 54%">
+              <img
+                src="photos/home-brownstones-800.webp"
+                srcset="photos/home-brownstones-800.webp 800w, photos/home-brownstones-1200.webp 1200w, photos/home-brownstones-1600.webp 1600w"
+                sizes="(max-width: 900px) 26vw, 165px"
+                alt="Brownstone homes with front steps and trees along a residential street"
+                width="2000"
+                height="2500"
+                loading="lazy"
+                decoding="async">
+            </span>
+            <span class="s4-card__body">
+              <b>Personal</b>
               <small>Home and umbrella.</small>
-            </div>
+            </span>
           </a>
         </div>
-
-        <div class="k-directory">
-          <b class="k-title" id="coverage-home">Coverage</b>
-          <ul class="k-directory__links" aria-labelledby="coverage-home">
-            <li><a class="k-outbound" href="coverage/#property">Property</a></li>
-            <li><a class="k-outbound" href="coverage/#liability">General liability</a></li>
-            <li><a class="k-outbound" href="coverage/#workers-compensation">Workers compensation</a></li>
-            <li><a class="k-outbound" href="business-owners-policy/">Businessowners policy</a></li>
-            <li><a class="k-outbound" href="coverage/">Umbrella and excess</a></li>
-            <li><a class="k-outbound" href="coverage/#personal">Personal</a></li>
-          </ul>
-        </div>
-
       </div>
     </section>
 
-    <!-- 03. The process -->
+    <!-- 03. Coverage -->
 
-    <section class="k-section k-band--navy k-process" id="how" aria-labelledby="how-h">
-      <div class="k-wrap">
-        <h2 id="how-h">How it works</h2>
-        <ol class="k-steps">
-          <li data-si-enter>
-            <b>01</b>
-            <h3>We read it</h3>
-            <p>The policy.</p>
-          </li>
-          <li data-si-enter>
-            <b>02</b>
-            <h3>We tell you</h3>
-            <p>If it fits.</p>
-          </li>
-          <li data-si-enter>
-            <b>03</b>
-            <h3>We shop it</h3>
-            <p>If needed.</p>
-          </li>
-        </ol>
+    <section class="s4-band s4-band--tint s4-coverage" aria-labelledby="coverage-home">
+      <div class="s4-wrap">
+        <div class="s4-head" data-s4>
+          <h2 class="s4-title" id="coverage-home">Coverage</h2>
+          <a class="s4-link" href="coverage/">All coverage</a>
+        </div>
+
+        <div class="s4-grid s4-grid--3 s4-matrix" data-s4>
+          <a class="s4-card s4-card--icon" href="coverage/#property">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M8 42V12l20-5v35Z"/>
+              <path d="M4 42h40M8 42V12l20-5v35m0-26 12 4v22M14 17h2m5-2h2m-9 9h2m5-2h2m-9 9h2m5-2h2m11-4h2m-2 7h2M16 42v-6h5v6"/>
+              <path class="s4-stroke" d="M4 9Q23-3 44 10"/>
+            </svg>
+            <b>Property</b>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="coverage/#liability">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M24 5 40 11v11c0 10-7 17-16 21Z"/>
+              <path d="M24 5 8 11v11c0 10 7 17 16 21 9-4 16-11 16-21V11Z"/>
+              <path d="m16 23 5 5 11-11"/>
+              <path class="s4-stroke" d="M12 15Q24 8 36 15"/>
+            </svg>
+            <b>General liability</b>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="coverage/#workers-compensation">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M8 28C8 17 14 11 24 11s16 6 16 17Z"/>
+              <path d="M5 28h38v5H5Zm4 0c0-8 4-14 11-16m8 0c7 2 11 8 11 16M20 21V9h8v12M15 18v5m18-5v5"/>
+              <path class="s4-stroke" d="M12 36q12 9 24 0"/>
+            </svg>
+            <b>Workers compensation</b>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="business-owners-policy/">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M8 20h32v21H8Z"/>
+              <path d="M8 23v18h32V23M5 17l5-10h28l5 10M5 17h38v2a5 5 0 0 1-9.5 2 5.2 5.2 0 0 1-9.5 0 5.2 5.2 0 0 1-9.5 0A5 5 0 0 1 5 19Zm9.5 0 3-10M24 17V7m9.5 10-3-10"/>
+              <path d="M14 41V28h8v13m5-13h8v7h-8z"/>
+            </svg>
+            <b>Businessowners policy</b>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="coverage/">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M4 24C7 3 41 3 44 24Q37 18 31 24Q24 18 17 24Q10 18 4 24Z"/>
+              <path d="M4 24C7 3 41 3 44 24Q37 18 31 24Q24 18 17 24Q10 18 4 24ZM24 5v4m0 13v15a5 5 0 0 0 10 0"/>
+              <path class="s4-stroke" d="M17 24q0-10 7-15 7 5 7 15"/>
+            </svg>
+            <b>Umbrella and excess</b>
+          </a>
+
+          <a class="s4-card s4-card--icon" href="coverage/#personal">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              <path class="s4-fill" d="M9 22 24 9l15 13v19H9Z"/>
+              <path d="M4 24 24 6l20 18M9 21v20h30V21M19 41V28h10v13M32 13V8h5v10"/>
+              <path class="s4-stroke" d="M12 26h2m20 0h2"/>
+            </svg>
+            <b>Personal</b>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 04. A real client story -->
+    <!-- 04. The process -->
 
-    <section class="k-section" id="grays" aria-labelledby="grays-h">
-      <a class="k-wrap k-split k-story" href="grays-papaya/">
-        <div class="k-media k-story__photo" data-si-enter>
-          <img src="photos/counter-800.webp?v=5" srcset="photos/counter-800.webp?v=5 800w, photos/counter-1200.webp?v=5 1200w, photos/counter-1600.webp?v=5 1600w" sizes="(max-width: 800px) 92vw, (max-width: 1328px) 44vw, 558px" alt="Gray's Papaya storefront at 72nd Street and Broadway" width="1600" height="2400" loading="lazy" decoding="async">
+    <section class="s4-band s4-band--navy s4-process" id="how" aria-labelledby="how-h">
+      <div class="s4-wrap">
+        <h2 class="s4-title" id="how-h" data-s4>How it works</h2>
+
+        <div class="s4-steps">
+          <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0 110Q600 -70 1200 110"/>
+            <path d="M0 110Q600 -70 1200 110"/>
+          </svg>
+          <svg class="s4-arc s4-arc--portrait" aria-hidden="true" viewBox="0 0 92 1200" preserveAspectRatio="none">
+            <path d="M90 0Q-18 600 90 1200"/>
+            <path d="M90 0Q-18 600 90 1200"/>
+          </svg>
+
+          <ol>
+            <li data-s4>
+              <b>01</b>
+              <h3>We read it</h3>
+              <p>The policy.</p>
+            </li>
+            <li data-s4 style="--s4-delay:90ms">
+              <b>02</b>
+              <h3>We tell you</h3>
+              <p>If it fits.</p>
+            </li>
+            <li data-s4 style="--s4-delay:180ms">
+              <b>03</b>
+              <h3>We shop it</h3>
+              <p>If needed.</p>
+            </li>
+          </ol>
         </div>
-        <div class="k-story__copy">
-          <p class="k-eyebrow">Case study</p>
-          <h2 id="grays-h">Gray's Papaya</h2>
-          <p class="k-lead">A New York original.</p>
-          <ul class="k-results">
-            <li>Gray's Papaya has served hot dogs at 72nd and Broadway for decades.</li>
-            <li>We placed both with us, on one account.</li>
-            <li>Umbrella raised from $1M to $5M.</li>
-          </ul>
-          <b class="k-link">Read the story</b>
+      </div>
+    </section>
+
+    <!-- 05. A client case study -->
+
+    <section class="s4-band s4-band--tint s4-story" id="grays" aria-labelledby="grays-h">
+      <div class="s4-wrap s4-split">
+        <div class="s4-story__art" data-s4="photo">
+          <figure class="s4-media">
+            <img
+              src="photos/deli-corner-800.webp"
+              srcset="photos/deli-corner-800.webp 800w, photos/deli-corner-1200.webp 1200w, photos/deli-corner-1600.webp 1600w"
+              sizes="(max-width: 800px) 94vw, (max-width: 1350px) 44vw, 558px"
+              alt="A deli and grocery storefront on a New York street corner"
+              width="2000"
+              height="2742"
+              loading="lazy"
+              decoding="async">
+          </figure>
         </div>
-      </a>
+
+        <div class="s4-story__copy" data-s4>
+          <p class="s4-eyebrow">Case study</p>
+          <h2 class="s4-title" id="grays-h">Gray's Papaya</h2>
+          <p class="s4-lead">A New York original.</p>
+          <p>Gray's Papaya has served hot dogs at 72nd and Broadway for decades.</p>
+          <p>We placed both policies on one account.</p>
+
+          <div class="s4-quote">
+            <p>Umbrella raised from</p>
+            <strong>$1M <small>to</small> <span>$<span data-s4-count="1"><span>5</span></span>M.</span></strong>
+          </div>
+
+          <a class="s4-btn s4-btn--primary" href="grays-papaya/">Read the story</a>
+        </div>
+      </div>
     </section>
 
   </div>
 
-  <!-- 05. One optional building feature -->
+  <!-- 06. NYC building lookup -->
 
   <section id="check" aria-labelledby="check-h">
     <div class="wrap">
@@ -298,22 +423,25 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
   </section>
 
-  <!-- 06. Answers and supporting material -->
+  <!-- 07. Answers and supporting material -->
 
-  <div class="k-section">
-    <div class="k-wrap k-split k-split--top k-library">
+  <div class="s4-band s4-band--tint">
+    <div class="s4-wrap s4-split s4-split--top s4-library">
 
       <section aria-labelledby="faq-home">
-        <h2 id="faq-home">FAQ</h2>
-        <div class="k-accordion k-accordion--large">
+        <h2 class="s4-title" id="faq-home" data-s4>FAQ</h2>
+
+        <div class="s4-accordion s4-accordion--large">
           <details>
             <summary><h3>What insurance does a New York business need?</h3></summary>
             <p>It depends on the business, the lease, and whether there are employees. Most commercial accounts look at property, liability, and workers compensation when there are employees. We read what you have. The policy that is issued controls the coverage.</p>
           </details>
+
           <details>
             <summary><h3>Do you only work in New York?</h3></summary>
             <p>New York is the home market. SimpleINSURE Brokerage LLC is licensed in New York, Pennsylvania, and Florida (NY DFS BR-1984615). Principal also licensed in California. Those other license numbers are not published here. If an account needs a license we do not hold, we say so before a placement.</p>
           </details>
+
           <details>
             <summary><h3>Is a certificate the same as coverage?</h3></summary>
             <p>No. A certificate summarizes a policy. It does not add an additional insured or raise a limit. Those changes have to be on the policy.</p>
@@ -321,112 +449,131 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
         </div>
       </section>
 
-      <section aria-labelledby="more-home">
-        <h2 id="more-home">More</h2>
-        <div class="k-accordion">
+      <section class="s4-library__more" aria-labelledby="more-home" data-s4>
+        <h2 class="s4-title" id="more-home">More</h2>
 
+        <div class="s4-accordion">
           <details>
-            <summary><h2 id="guides-h">Guides</h2></summary>
-            <div class="k-accordion__body">
-              <p>Pages already on this site. Each one stays on its subject.</p>
-
-              <div class="k-books">
-                <a class="k-book" href="landlord-insurance-requirements-nyc/">
-                  <div class="k-media">
-                    <img src="photos/apartment-facade-800.webp" srcset="photos/apartment-facade-800.webp 800w, photos/apartment-facade-1200.webp 1200w, photos/apartment-facade-1600.webp 1600w" sizes="64px" alt="Green fire escapes on a brick apartment building in New York" width="2000" height="3000" loading="lazy" decoding="async">
-                  </div>
-                  <div>
+            <summary><h3 id="guides-h">Guides</h3></summary>
+            <div class="s4-answer">
+              <div class="s4-links">
+                <a href="landlord-insurance-requirements-nyc/">
+                  <img
+                    src="photos/apartment-facade-800.webp"
+                    srcset="photos/apartment-facade-800.webp 800w, photos/apartment-facade-1200.webp 1200w, photos/apartment-facade-1600.webp 1600w"
+                    sizes="54px"
+                    alt="Green fire escapes on a brick apartment building in New York"
+                    width="2000"
+                    height="3000"
+                    loading="lazy"
+                    decoding="async">
+                  <span>
                     <b>NYC landlord requirements</b>
                     <small>What lenders, the law, and contracts ask for.</small>
-                  </div>
+                  </span>
                 </a>
 
-                <a class="k-book" href="claims/">
-                  <div class="k-media">
-                    <img src="photos/claim-pen-800.webp" srcset="photos/claim-pen-800.webp 800w, photos/claim-pen-1200.webp 1200w, photos/claim-pen-1600.webp 1600w" sizes="64px" alt="A hand filling out a paper form with a pen" width="2000" height="1335" loading="lazy" decoding="async">
-                  </div>
-                  <div>
+                <a href="claims/">
+                  <img
+                    src="photos/claim-pen-800.webp"
+                    srcset="photos/claim-pen-800.webp 800w, photos/claim-pen-1200.webp 1200w, photos/claim-pen-1600.webp 1600w"
+                    sizes="54px"
+                    alt="A hand filling out a paper form with a pen"
+                    width="2000"
+                    height="1335"
+                    loading="lazy"
+                    decoding="async">
+                  <span>
                     <b>Report a claim</b>
                     <small>How to notify the insurer. We do not decide the claim.</small>
-                  </div>
+                  </span>
                 </a>
 
-                <a class="k-book" href="client-center/">
-                  <div class="k-media">
-                    <img src="photos/client-docs-800.webp" srcset="photos/client-docs-800.webp 800w, photos/client-docs-1200.webp 1200w, photos/client-docs-1600.webp 1600w" sizes="64px" alt="Documents on a clipboard beside a laptop and notebook" width="2000" height="2674" loading="lazy" decoding="async">
-                  </div>
-                  <div>
+                <a href="client-center/">
+                  <img
+                    src="photos/client-docs-800.webp"
+                    srcset="photos/client-docs-800.webp 800w, photos/client-docs-1200.webp 1200w, photos/client-docs-1600.webp 1600w"
+                    sizes="54px"
+                    alt="Documents on a clipboard beside a laptop and notebook"
+                    width="2000"
+                    height="2674"
+                    loading="lazy"
+                    decoding="async">
+                  <span>
                     <b>Client center</b>
                     <small>Certificates, ID cards, changes, bills, and renewals.</small>
-                  </div>
+                  </span>
                 </a>
               </div>
 
-              <p class="k-small">See <a href="nyc-restaurant-insurance-requirements/">restaurant insurance requirements in Brooklyn and NYC</a>. We also place <a href="new-york-restaurant-insurance/">deli insurance</a>.</p>
-              <a class="k-link" href="guides/">Guides</a>
+              <p class="s4-small">See <a href="nyc-restaurant-insurance-requirements/">restaurant insurance requirements in Brooklyn and NYC</a>. We also place <a href="new-york-restaurant-insurance/">deli insurance</a>.</p>
+
+              <a class="s4-link" href="guides/">Guides</a>
             </div>
           </details>
 
           <details>
-            <summary><h2 id="lines-home">Lines</h2></summary>
-            <div class="k-accordion__body">
-              <div class="k-picker si-picker" data-line-pick>
-                <div class="k-tabs si-tabs" role="tablist" aria-label="Lines" data-si-tabs>
-                  <button type="button" role="tab" id="sl1" aria-controls="sv1" data-pick>Property</button>
-                  <button type="button" role="tab" id="sl2" aria-controls="sv2" data-pick>General liability</button>
-                  <button type="button" role="tab" id="sl3" aria-controls="sv3" data-pick>Workers compensation</button>
-                  <button type="button" role="tab" id="sl4" aria-controls="sv4" data-pick>Businessowners policy</button>
-                  <button type="button" role="tab" id="sl5" aria-controls="sv5" data-pick>Umbrella and excess</button>
-                  <button type="button" role="tab" id="sl6" aria-controls="sv6" data-pick>Personal</button>
+            <summary><h3 id="lines-home">Lines</h3></summary>
+            <div class="s4-answer">
+              <div class="s4-tabs" role="group" aria-labelledby="lines-home">
+                <input type="radio" name="home-lines" id="sl1" aria-controls="sv1" checked>
+                <label for="sl1">Property</label>
+                <div class="s4-tab-panel" id="sv1">
+                  <p>The building, the contents, and loss of rents.</p>
+                  <a class="s4-link" href="coverage/#property">Property</a>
                 </div>
 
-                <div class="k-panels si-views">
-                  <div role="tabpanel" id="sv1" aria-labelledby="sl1" tabindex="0">
-                    <h3>Property</h3>
-                    <p>The building, the contents, and loss of rents.</p>
-                    <a class="k-link" href="coverage/#property">Property</a>
-                  </div>
-                  <div role="tabpanel" id="sv2" aria-labelledby="sl2" tabindex="0">
-                    <b>General liability</b>
-                    <p>Premises and operations.</p>
-                    <a class="k-link" href="coverage/#liability">General liability</a>
-                  </div>
-                  <div role="tabpanel" id="sv3" aria-labelledby="sl3" tabindex="0">
-                    <b>Workers compensation</b>
-                    <p>For employees in New York.</p>
-                    <a class="k-link" href="coverage/#workers-compensation">Workers compensation</a>
-                  </div>
-                  <div role="tabpanel" id="sv4" aria-labelledby="sl4" tabindex="0">
-                    <b>Businessowners policy</b>
-                    <p>Property and liability, for some firms.</p>
-                    <a class="k-link" href="business-owners-policy/">Businessowners policy</a>
-                  </div>
-                  <div role="tabpanel" id="sv5" aria-labelledby="sl5" tabindex="0">
-                    <b>Umbrella and excess</b>
-                    <p>Limits above the policy underneath.</p>
-                    <a class="k-link" href="coverage/">All coverage</a>
-                  </div>
-                  <div role="tabpanel" id="sv6" aria-labelledby="sl6" tabindex="0">
-                    <b>Personal</b>
-                    <p>Homes, condos, co-ops, and a personal umbrella.</p>
-                    <a class="k-link" href="coverage/#personal">Personal</a>
-                  </div>
+                <input type="radio" name="home-lines" id="sl2" aria-controls="sv2">
+                <label for="sl2">General liability</label>
+                <div class="s4-tab-panel" id="sv2">
+                  <p>Premises and operations.</p>
+                  <a class="s4-link" href="coverage/#liability">General liability</a>
+                </div>
+
+                <input type="radio" name="home-lines" id="sl3" aria-controls="sv3">
+                <label for="sl3">Workers compensation</label>
+                <div class="s4-tab-panel" id="sv3">
+                  <p>For employees in New York.</p>
+                  <a class="s4-link" href="coverage/#workers-compensation">Workers compensation</a>
+                </div>
+
+                <input type="radio" name="home-lines" id="sl4" aria-controls="sv4">
+                <label for="sl4">Businessowners policy</label>
+                <div class="s4-tab-panel" id="sv4">
+                  <p>Property and liability, for some firms.</p>
+                  <a class="s4-link" href="business-owners-policy/">Businessowners policy</a>
+                </div>
+
+                <input type="radio" name="home-lines" id="sl5" aria-controls="sv5">
+                <label for="sl5">Umbrella and excess</label>
+                <div class="s4-tab-panel" id="sv5">
+                  <p>Limits above the policy underneath.</p>
+                  <a class="s4-link" href="coverage/">All coverage</a>
+                </div>
+
+                <input type="radio" name="home-lines" id="sl6" aria-controls="sv6">
+                <label for="sl6">Personal</label>
+                <div class="s4-tab-panel" id="sv6">
+                  <p>Homes, condos, co-ops, and a personal umbrella.</p>
+                  <a class="s4-link" href="coverage/#personal">Personal</a>
                 </div>
               </div>
             </div>
           </details>
 
           <details>
-            <summary><h2 id="area-h">New York</h2></summary>
-            <div class="k-accordion__body">
+            <summary><h3 id="area-h">New York</h3></summary>
+            <div class="s4-answer">
               <p>New York is the home market.</p>
-              <div class="k-links">
+
+              <div class="s4-links">
                 <a href="real-estate-program/">Queens and Long Island</a>
                 <a href="new-york-building-insurance/">NYC buildings</a>
                 <a href="nassau-suffolk-landlord-insurance/">Nassau and Suffolk landlords</a>
                 <a href="nassau-county-commercial-insurance/">Nassau County</a>
               </div>
-              <ul class="k-local-index" aria-label="New York">
+
+              <ul class="s4-index" aria-label="New York">
                 <li>Manhattan</li>
                 <li>Brooklyn</li>
                 <li>Queens</li>
@@ -436,7 +583,8 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
                 <li>Suffolk County</li>
                 <li>Long Island</li>
               </ul>
-              <ul class="k-local-index" aria-label="Who we help">
+
+              <ul class="s4-index" aria-label="Who we help">
                 <li>Apartment buildings</li>
                 <li>Mixed-use buildings</li>
                 <li>Landlords</li>
@@ -449,46 +597,55 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
           </details>
 
           <details>
-            <summary><h2 id="send-h">What to send</h2></summary>
-            <div class="k-accordion__body">
-              <ol class="k-list">
+            <summary><h3 id="send-h">What to send</h3></summary>
+            <div class="s4-answer">
+              <ol class="s4-list">
                 <li>Add the declarations page if you have it.</li>
                 <li>Your name and a phone number.</li>
                 <li>The line you want us to look at.</li>
               </ol>
             </div>
           </details>
-
         </div>
       </section>
 
     </div>
   </div>
 
-  <!-- 07. Direct contact -->
+  <!-- 08. Direct contact -->
 
   <template id="building-fields">
     <input type="hidden" name="building" data-field="Building" value="">
     <input type="hidden" name="bbl" data-field="BBL" value="">
   </template>
-  <section class="k-section k-band--tint" id="call-back" aria-labelledby="home-cb-h">
-    <div class="k-wrap k-cta">
-      <div class="k-cta__copy">
-        <h2 id="home-cb-h">Talk to a broker</h2>
-        <p class="k-lead">Leave your name and number, or call us. A licensed broker calls you back.</p>
-        <a class="k-dial" href="tel:+15162267969">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+  <section class="s4-cta" id="call-back" aria-labelledby="home-cb-h">
+    <svg class="s4-arc" aria-hidden="true" viewBox="0 0 1600 550" preserveAspectRatio="none">
+      <path d="M0 520C360 55 1090 -99 1600 287" stroke="currentColor" stroke-width="1.25"/>
+      <path d="M0 545C408 92 1100 -53 1600 325" stroke="currentColor" stroke-width="1" opacity=".45"/>
+    </svg>
+
+    <div class="s4-wrap s4-split">
+      <div class="s4-cta__copy" data-s4>
+        <h2 class="s4-title" id="home-cb-h">Talk to a <span class="s4-mark">broker<svg class="s4-arc" aria-hidden="true" viewBox="0 0 420 30" preserveAspectRatio="none"><path d="M0 27Q190 -17 420 22Q208 -2 0 27Z" fill="currentColor"/></svg></span></h2>
+
+        <p class="s4-lead">Leave your name and number, or call us. A licensed broker calls you back.</p>
+
+        <a class="s4-phone" href="tel:+15162267969">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/>
           </svg>
           Call (516) 226-7969
         </a>
-        <p class="k-small">Mon to Fri, 9 to 6 ET</p>
 
-        <div class="k-cta__quote">
-          <a class="btn k-btn k-btn--outline k-arrow" href="quote/">Get a quote</a>
-          <p>A broker follows up.</p>
+        <p class="s4-small">Mon to Fri, 9 to 6 ET</p>
+
+        <div class="s4-actions">
+          <a class="s4-btn s4-btn--light" href="quote/">Get a quote</a>
+          <p class="s4-small">A broker follows up.</p>
         </div>
       </div>
+
 <form class="wizard qf cb-card reveal" id="call-back-form" method="post" data-subject="Website call back request" data-subject-exact data-final="Call me back" data-fallback-email="info@simpleinsure.co" novalidate>
   <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Website%20call%20back%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
   <div data-step="1" data-label="Call back" data-error="Add your name and a phone number so we can call you.">
@@ -514,6 +671,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 </form>
     </div>
   </section>
+
 </main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
@@ -558,5 +716,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
 <script src="v2-lookup.js?v=3" defer></script>
 <script src="site.js?v=56" defer></script>
 <script src="v2.js?v=3" defer></script>
+<script src="v4.js?v=1" defer></script>
 </body>
 </html>
