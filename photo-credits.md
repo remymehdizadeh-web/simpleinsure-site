@@ -67,3 +67,27 @@ Unsplash License, https://unsplash.com/license. Attribution is not required. Fil
 - shot-partner: https://images.unsplash.com/photo-1556761175-5973dc0f32e7
 
 Gray's Papaya remains Kidfly182, CC BY-SA 4.0, cropped, and is used once.
+
+
+## Round 2 photos (Pexels, free to use under the Pexels License: https://www.pexels.com/license/)
+Converted to WebP at 800, 1200 and 1600 px. Attribution not required by the license; listed here for records.
+- brownstone-street: https://www.pexels.com/photo/31661836/
+- brick-fire-escapes: https://www.pexels.com/photo/37278030/
+- apartment-facade: https://www.pexels.com/photo/37727319/
+- deli-corner: https://www.pexels.com/photo/31955314/
+- brownstone-corner: https://www.pexels.com/photo/404173/
+- skyline-day: https://www.pexels.com/photo/28962724/
+- walkup-facade: https://www.pexels.com/photo/5213533/
+- brownstone-sidewalk: https://www.pexels.com/photo/37785063/
+- brownstone-row: https://www.pexels.com/photo/38103589/
+
+
+## Round 3 photos (Pexels License, https://www.pexels.com/license/)
+- contractor-street: https://www.pexels.com/photo/36398477/
+- home-brownstones: https://www.pexels.com/photo/19928129/
+- keys-door: https://www.pexels.com/photo/7641991/
+- claim-pen: https://www.pexels.com/photo/8441817/
+- client-docs: https://www.pexels.com/photo/7731326/
+- water-tower: https://www.pexels.com/photo/41391104/
+- brick-row-sky: https://www.pexels.com/photo/29043166/
+- scaffold-worker: https://www.pexels.com/photo/33914927/

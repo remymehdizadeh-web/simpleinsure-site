@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#061018" media="(max-width: 1023px)">
 <title>Get a Quote in New York | SimpleINSURE</title>
-<meta name="description" content="Request a quote in New York, or send the policy you have. A broker follows up. What is covered depends on the policy.">
+<meta name="description" content="Request an insurance quote in New York, or send the policy you have for a review. A broker follows up.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.simpleinsure.co/quote/">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Get a quote | SimpleINSURE">
-<meta property="og:description" content="Request a quote in New York, or send the policy you have. A broker follows up. What is covered depends on the policy.">
+<meta property="og:title" content="Get a Quote in New York | SimpleINSURE">
+<meta property="og:description" content="Request an insurance quote in New York, or send the policy you have for a review. A broker follows up.">
 <meta property="og:url" content="https://www.simpleinsure.co/quote/">
 <meta property="og:image" content="https://www.simpleinsure.co/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
 .q-group{border:0;margin:0 0 22px;padding:0;min-width:0}
 .q-group legend{padding:0;margin:0 0 10px;font-size:13px;font-weight:640;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
 .q-lines{display:grid;grid-template-columns:1fr;gap:8px}
-.q-lines label{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:10px 14px;border:1px solid var(--line-strong);background:#fff;cursor:pointer;font-size:16px;font-weight:560;line-height:1.3;color:var(--ink)}
+.q-lines label{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:10px 14px;border:1px solid var(--line-strong);background:#fff;cursor:pointer;font-size:16px;font-weight:560;line-height:1.3;color:var(--ink);white-space:nowrap}
 .q-lines input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--navy)}
 .q-lines label:has(input:checked){border-color:var(--navy);background:var(--paper)}
 .q-lines label:has(input:focus-visible){outline:2px solid var(--navy);outline-offset:2px}
@@ -70,6 +70,14 @@
   .quote-flow .wizard-nav [data-next]{margin-left:0;width:100%}
   .quote-flow .wizard-nav [data-back]{width:100%}
 }
+@media (max-width:400px){
+  .q-lines{grid-template-columns:minmax(0,1fr)}
+  .q-lines label{gap:6px;padding-inline:8px;font-size:15px;letter-spacing:-.01em}
+}
+@media (max-width:350px){
+  .quote-rebuild #pane-quote{padding-inline:8px}
+  .q-lines label{padding-inline:6px;font-size:14px;letter-spacing:-.02em}
+}
 </style>
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,36 +90,39 @@ gtag('js', new Date());
 gtag('config', 'AW-18528347675', { allow_ad_personalization_signals: false });
 gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
+<link rel="stylesheet" href="../v3.css?v=5">
 </head>
 <body class="page-inner">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="../" aria-label="SimpleINSURE home"><img src="../simpleinsure-wordmark.png" alt="SimpleINSURE" width="1684" height="360"></a>
-    <nav class="nav-desk" aria-label="Primary"><div class="drop mega"><a class="nav-top" href="../coverage/">Coverage</a><div class="mega-panel" id="menu-coverage" role="region" aria-label="Coverage"><div class="mega-grid mega-slim"><div><a href="../real-estate-program/"><b>Real Estate Program</b></a><a href="../coverage/#property"><b>Property</b></a><a href="../coverage/#liability"><b>General liability</b></a><a href="../coverage/#workers-compensation"><b>Workers compensation</b></a><a href="../coverage/#personal"><b>Personal</b></a><a href="../coverage/"><b>All coverage</b></a></div></div></div></div><div class="drop mega"><a class="nav-top" href="../who-we-help/">Who we help</a><div class="mega-panel" id="menu-who" role="region" aria-label="Who we help"><div class="mega-grid mega-slim"><div><a href="../real-estate-program/"><b>Real estate owners</b></a><a href="../new-york-contractor-insurance/"><b>Contractors</b></a><a href="../new-york-restaurant-insurance/"><b>Restaurants</b></a><a href="../coverage/#personal"><b>Personal</b></a><a href="../new-york-building-insurance/"><b>NYC buildings</b></a></div></div></div></div><div class="drop mega"><a class="nav-top" href="../guides/">Guides</a><div class="mega-panel" id="menu-guides" role="region" aria-label="Guides"><div class="mega-grid mega-slim"><div><a href="../guides/"><b>Guides</b></a><a href="../coverage/#faq"><b>FAQ</b></a><a href="../landlord-insurance-requirements-nyc/"><b>NYC landlord requirements</b></a><a href="../claims/"><b>Report a claim</b></a></div></div></div></div><a class="nav-client" href="../client-center/">Client center</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+    <nav class="nav-desk" aria-label="Primary"><div class="drop mega"><a class="nav-top" href="../coverage/">Coverage</a><div class="mega-panel" id="menu-coverage" role="region" aria-label="Coverage"><div class="mega-grid mega-slim"><div><a href="../real-estate-program/"><b>Real Estate Program</b></a><a href="../coverage/#property"><b>Property</b></a><a href="../coverage/#liability"><b>General liability</b></a><a href="../coverage/#workers-compensation"><b>Workers compensation</b></a><a href="../coverage/#personal"><b>Personal</b></a><a href="../coverage/"><b>All coverage</b></a></div></div></div></div><div class="drop mega"><a class="nav-top" href="../who-we-help/">Who we help</a><div class="mega-panel" id="menu-who" role="region" aria-label="Who we help"><div class="mega-grid mega-slim"><div><a href="../real-estate-program/"><b>Real estate owners</b></a><a href="../new-york-contractor-insurance/"><b>Contractors</b></a><a href="../new-york-restaurant-insurance/"><b>Restaurants</b></a><a href="../coverage/#personal"><b>Personal</b></a><a href="../new-york-building-insurance/"><b>NYC buildings</b></a></div></div></div></div><a href="../about/">About</a></nav>
     <div class="nav-actions"><a class="phone-full" href="tel:+15162267969">(516) 226-7969</a><a class="btn btn-sm" href="../quote/">Get a quote</a><button class="nav-btn" type="button" aria-expanded="false" aria-controls="sheet"><span class="nav-ic" aria-hidden="true"></span><span class="sr">Menu</span></button></div>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><details><summary><a href="../guides/">Guides</a></summary><a href="../guides/">Guides</a><a href="../coverage/#faq">FAQ</a><a href="../landlord-insurance-requirements-nyc/">NYC landlord requirements</a><a href="../claims/">Report a claim</a></details><a class="nav-client" href="../client-center/">Client center</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+  <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../about/">About</a></nav>
   <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
-<main id="main">
-<header class="page-head fold">
-  <div class="wrap">
-    <p class="kicker">Start</p>
-    <h1>Get a quote, or send a policy.</h1>
-    <p class="lede">Pick one. A broker follows up.</p>
-  </div>
-</header>
-<figure class="page-hero-photo"><img src="../photos/shot-quote-1200.webp" srcset="../photos/shot-quote-1200.webp 1200w, ../photos/shot-quote-2000.webp 2000w" sizes="(max-width: 800px) 100vw, 50vw" alt="A desk prepared for work" width="2000" height="1333" fetchpriority="high" decoding="async"></figure>
-<section class="section quote-rebuild">
-  <div class="wrap">
-    <div class="pick-row" role="tablist">
-      <button type="button" class="broker-card pick lift is-on" id="pick-quote" aria-selected="true">Get a quote</button>
-      <button type="button" class="broker-card pick lift" id="pick-review" aria-selected="false">Send a policy</button>
-    </div>
-    <div id="pane-quote" class="pick-pane broker-card">
+<main id="main" class="k-page k-inner k-quote">
+  <div class="k-wrap k-entry">
+    <nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Get a quote</li></ol></nav>
+
+    <div class="k-request">
+      <header class="k-request__intro">
+        <p class="k-eyebrow">Start</p>
+        <h1 class="k-hero__title" id="request-h"><span>Get a quote,</span> <span>or send a policy.</span></h1>
+        <p class="k-lead">Pick one. A broker follows up.</p>
+      </header>
+
+      <section class="k-request__work" aria-labelledby="request-h">
+        <div class="pick-row k-switch" role="tablist" aria-label="Start">
+          <button type="button" role="tab" class="broker-card pick lift is-on" id="pick-quote" aria-selected="true" aria-controls="pane-quote">Get a quote</button>
+          <button type="button" role="tab" class="broker-card pick lift" id="pick-review" aria-selected="false" aria-controls="pane-review">Send a policy</button>
+        </div>
+
+        <div id="pane-quote" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-quote">
       <noscript><p class="quiet">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Quote%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
       <form class="wizard quote-flow" id="quote-form" method="post" data-subject="Quote request" data-subject-exact data-subject-with-name data-line-key="Line" data-final="Send request" data-fallback-email="info@simpleinsure.co" data-require-thanks data-focus-step novalidate>
       <input type="hidden" name="reason" id="gq-reason" value="quote" data-field="Request">
@@ -222,7 +233,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
         <p class="step-note">A broker follows up with quotes.</p>
         <div class="q-field"><label for="gq-name">Name</label><input id="gq-name" name="name" type="text" autocomplete="name" required data-field="Name" data-error="Add your name." maxlength="80" aria-describedby="gq-name-err"><p class="field-error" id="gq-name-err" role="alert" hidden></p></div>
         <div class="q-field"><label for="gq-phone">Phone</label><input id="gq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-field="Phone" data-check="phone" data-error="Add a phone number." maxlength="20" aria-describedby="gq-phone-err"><p class="field-error" id="gq-phone-err" role="alert" hidden></p></div>
-        <div class="q-field"><label for="gq-email">Email</label><input id="gq-email" name="email" type="email" autocomplete="email" inputmode="email" required data-field="Email" data-check="email" data-error="Add an email address." maxlength="80" aria-describedby="gq-email-err"><p class="field-error" id="gq-email-err" role="alert" hidden></p></div>
+        <div class="q-field"><label for="gq-email">Email</label><input id="gq-email" name="email" type="email" autocomplete="email" required data-field="Email" data-check="email" data-error="Add an email address." maxlength="80" aria-describedby="gq-email-err"><p class="field-error" id="gq-email-err" role="alert" hidden></p></div>
         <fieldset class="q-group q-contact">
           <legend>Preferred contact</legend>
           <div class="q-lines">
@@ -253,10 +264,11 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
         </div>
       </div>
     </form>
-    <p class="quiet">This is a request, not a price. Nothing is bound from this form.</p>
-    </div>
-    <div id="pane-review" class="pick-pane" hidden>
-      <div class="review-grid">
+          <p class="quiet">This is a request, not a price. Nothing is bound from this form.</p>
+        </div>
+
+        <div id="pane-review" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-review" hidden>
+          <div class="k-stack k-review">
         <form class="wizard qf" id="call-back" method="post" data-subject="Policy review call back request" data-subject-exact data-final="Call me back" data-fallback-email="info@simpleinsure.co" novalidate>
   <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Policy%20review%20call%20back%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
   <div data-step="1" data-label="Call back" data-error="Add your name and a phone number so we can call you.">
@@ -281,6 +293,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
   </div>
 </form>
+            <div id="desk-review">
         <form class="wizard qf qf-wide" id="review-form" method="post" enctype="multipart/form-data" data-subject="Policy review" data-subject-exact data-final="Send for a review" data-fallback-email="info@simpleinsure.co" novalidate>
   <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Policy%20review">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
   <div data-step="1" data-label="Send" data-error="Add your name and a phone number so we can call you.">
@@ -304,11 +317,28 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
   </div>
 </form>
-      </div>
-      <p class="quiet">We read it and call you. Nothing is bound until it is confirmed in writing.</p>
+            </div>
+          </div>
+          <p class="quiet">We read it and call you. Nothing is bound until it is confirmed in writing.</p>
+        </div>
+      </section>
+
+      <aside class="k-request__aside" aria-label="Office">
+        <figure class="k-media">
+          <img src="../photos/client-docs-800.webp" srcset="../photos/client-docs-800.webp 800w, ../photos/client-docs-1200.webp 1200w, ../photos/client-docs-1600.webp 1600w" sizes="(max-width: 940px) 120px, (max-width: 1328px) 28vw, 360px" alt="Documents on a clipboard beside a laptop and notebook" width="2000" height="2674" loading="lazy" decoding="async">
+        </figure>
+        <div class="k-request__help">
+          <p class="k-title">Office</p>
+          <a class="k-dial" href="tel:+15162267969">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3H4.5A1.5 1.5 0 0 0 3 4.6C3.7 13.5 10.5 20.3 19.4 21a1.5 1.5 0 0 0 1.6-1.5v-2.2a1.5 1.5 0 0 0-1.2-1.5l-3.6-.8a1.5 1.5 0 0 0-1.4.4l-1.7 1.7a15.6 15.6 0 0 1-6.2-6.2l1.7-1.7A1.5 1.5 0 0 0 9 7.8l-.8-3.6A1.5 1.5 0 0 0 6.7 3Z"/></svg>
+            (516) 226-7969
+          </a>
+          <a class="k-text-link" href="mailto:info@simpleinsure.co">info@simpleinsure.co</a>
+          <p class="k-small">Hours Mon to Fri, 9 to 6 ET, by phone, email or appointment</p>
+        </div>
+      </aside>
     </div>
   </div>
-</section>
 </main>
 <script>
 (function(){
@@ -338,7 +368,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     </div>
     <div><p class="foot-h">Coverage</p><ul><li><a href="../real-estate-program/">Real Estate Program</a></li><li><a href="../coverage/#property">Property</a></li><li><a href="../coverage/#liability">Liability</a></li><li><a href="../coverage/#workers-compensation">Workers comp</a></li><li><a href="../coverage/#personal">Personal</a></li><li><a href="../coverage/">All coverage</a></li></ul></div>
     <div><p class="foot-h">Who we serve</p><ul><li><a href="../coverage/#real-estate">Buildings</a></li><li><a href="../coverage/#restaurants">Restaurants</a></li><li><a href="../coverage/#contractors">Contractors</a></li><li><a href="../coverage/#offices">Offices</a></li><li><a href="../new-york-building-insurance/">NYC buildings</a></li></ul></div>
-    <div><p class="foot-h">Firm</p><ul><li><a href="../about/">The firm</a></li><li><a href="../about/#guides">Guides</a></li><li><a href="../claims/">Claims</a></li><li><a href="../client-center/">Client Center</a></li><li><a href="https://www.simpleinsure.co/quote/">Get a quote</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+    <div><p class="foot-h">Firm</p><ul><li><a href="../about/">The firm</a></li><li><a href="../guides/">Guides</a></li><li><a href="../claims/">Claims</a></li><li><a href="../client-center/">Client Center</a></li><li><a href="https://www.simpleinsure.co/quote/">Get a quote</a></li><li><a href="../contact/">Contact</a></li></ul></div>
     <div><p class="foot-h">Office</p><ul>
       <li><a href="tel:+15162267969">(516) 226-7969</a></li>
       <li><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></li>
@@ -347,12 +377,6 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     <div class="wrap desk-foot-links"><p class="foot-links"><a href="../real-estate-program/">Real Estate Program</a> · <a href="../new-york-building-insurance/">Building insurance</a> · <a href="../landlord-insurance/">Landlord insurance</a> · <a href="../nassau-suffolk-landlord-insurance/">Nassau and Suffolk landlords</a> · <a href="../nyc-mixed-use-building-insurance/">NYC mixed-use buildings</a> · <a href="../new-york-restaurant-insurance/">Restaurant insurance</a> · <a href="../long-island-restaurant-insurance/">Long Island restaurants</a> · <a href="../new-york-contractor-insurance/">Contractor insurance</a> · <a href="../business-owners-policy/">Businessowners policy</a> · <a href="../nassau-county-commercial-insurance/">Nassau County</a> · <a href="../landlord-insurance-requirements-nyc/">NYC landlord requirements</a> · <a href="../claims/">Claims</a></p></div>
   <div class="wrap legal-line">
     <span>SimpleINSURE Brokerage LLC · NY License BR-1984615 · <a href="../legal/">Privacy and licenses</a></span>
-<ul class="foot-lic">
-<li><b>New York</b><span>Resident license. Home market. NY DFS BR-1984615.</span></li>
-<li><b>Pennsylvania</b><span>Licensed.</span></li>
-<li><b>Florida</b><span>Licensed.</span></li>
-<li><b>California</b><span>Principal's individual producer license.</span></li>
-</ul>
   </div>
   <div class="m-foot m-only">
     <div class="wrap">
@@ -360,7 +384,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
       <div class="m-foot-cols">
         <div><p class="foot-h">Coverage</p><ul><li><a href="../real-estate-program/">Real Estate Program</a></li><li><a href="../coverage/#property">Property</a></li><li><a href="../coverage/#liability">Liability</a></li><li><a href="../coverage/#workers-compensation">Workers comp</a></li><li><a href="../coverage/#personal">Personal</a></li><li><a href="../coverage/">All coverage</a></li></ul></div>
     <div><p class="foot-h">Who we serve</p><ul><li><a href="../coverage/#real-estate">Buildings</a></li><li><a href="../coverage/#restaurants">Restaurants</a></li><li><a href="../coverage/#contractors">Contractors</a></li><li><a href="../coverage/#offices">Offices</a></li><li><a href="../new-york-building-insurance/">NYC buildings</a></li></ul></div>
-    <div><p class="foot-h">Firm</p><ul><li><a href="../about/">The firm</a></li><li><a href="../about/#guides">Guides</a></li><li><a href="../claims/">Claims</a></li><li><a href="../client-center/">Client Center</a></li><li><a href="https://www.simpleinsure.co/quote/">Get a quote</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+    <div><p class="foot-h">Firm</p><ul><li><a href="../about/">The firm</a></li><li><a href="../guides/">Guides</a></li><li><a href="../claims/">Claims</a></li><li><a href="../client-center/">Client Center</a></li><li><a href="https://www.simpleinsure.co/quote/">Get a quote</a></li><li><a href="../contact/">Contact</a></li></ul></div>
     <div><p class="foot-h">Office</p><ul>
           <li><a href="tel:+15162267969">(516) 226-7969</a></li>
           <li><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></li>
@@ -370,16 +394,11 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
       </div>
       <p class="m-legal foot-links"><a href="../real-estate-program/">Real Estate Program</a> · <a href="../new-york-building-insurance/">Building insurance</a> · <a href="../landlord-insurance/">Landlord insurance</a> · <a href="../nassau-suffolk-landlord-insurance/">Nassau and Suffolk landlords</a> · <a href="../nyc-mixed-use-building-insurance/">NYC mixed-use buildings</a> · <a href="../new-york-restaurant-insurance/">Restaurant insurance</a> · <a href="../long-island-restaurant-insurance/">Long Island restaurants</a> · <a href="../new-york-contractor-insurance/">Contractor insurance</a> · <a href="../business-owners-policy/">Businessowners policy</a> · <a href="../nassau-county-commercial-insurance/">Nassau County</a> · <a href="../landlord-insurance-requirements-nyc/">NYC landlord requirements</a> · <a href="../claims/">Claims</a></p>
       <p class="m-legal">SimpleINSURE Brokerage LLC · NY License BR-1984615 · <a href="../legal/">Privacy and licenses</a></p>
-<ul class="foot-lic">
-<li><b>New York</b><span>Resident license. Home market. NY DFS BR-1984615.</span></li>
-<li><b>Pennsylvania</b><span>Licensed.</span></li>
-<li><b>Florida</b><span>Licensed.</span></li>
-<li><b>California</b><span>Principal's individual producer license.</span></li>
-</ul>
     </div>
   </div>
 </footer>
 <a class="quote-sticky" href="../quote/">Get a quote</a>
-<script src="../site.js?v=55" defer></script>
+<script src="../site.js?v=56" defer></script>
+<script src="../v2.js?v=3" defer></script>
 </body>
 </html>
