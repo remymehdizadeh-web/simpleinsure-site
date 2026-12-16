@@ -2992,3 +2992,8 @@ html body #main.s4-page.v7-home .v7-stage-media::after {
     padding-bottom: 40px !important;
   }
 }
+/* 18. Rev 3: drop the short accent dash left over from the old hero divider */
+html body #main.s4-page.v7-home .v7-cover-base::before {
+  content: none !important;
+  display: none !important;
+}
