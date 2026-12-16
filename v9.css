@@ -2997,3 +2997,120 @@ html body #main.s4-page.v7-home .v7-cover-base::before {
   content: none !important;
   display: none !important;
 }
+
+/* 19. Rev 4: quote line chips and optional note/upload toggle */
+html body #main.s4-page .r9-quote .r9-line-chips {
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  min-width: 0 !important;
+}
+html body #main.s4-page .r9-quote .r9-line-chips legend {
+  display: block !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0A2540 !important;
+}
+html body #main.s4-page .r9-quote .r9-line-chips legend span {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 450;
+  color: #4a5a6e;
+}
+html body #main.s4-page .r9-quote .r9-line-chips .qf-chip-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+html body #main.s4-page .r9-quote .r9-line-chips input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+html body #main.s4-page .r9-quote .r9-line-chips .qf-chip-row label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 46px !important;
+  min-width: 76px !important;
+  padding: 0 20px !important;
+  border: 1.5px solid #c9d7e6 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #0A2540 !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+html body #main.s4-page .r9-quote .r9-line-chips .qf-chip-row label:hover {
+  border-color: #1A6EC8 !important;
+}
+html body #main.s4-page .r9-quote .r9-line-chips input[type="radio"]:checked + label {
+  background: #0A2540 !important;
+  border-color: #0A2540 !important;
+  color: #fff !important;
+}
+html body #main.s4-page .r9-quote .r9-line-chips input[type="radio"]:focus-visible + label {
+  outline: 3px solid #1A6EC8 !important;
+  outline-offset: 2px !important;
+}
+html body #main.s4-page .r9-quote details.r9-more {
+  margin: 4px 0 14px !important;
+  border: 0 !important;
+}
+html body #main.s4-page .r9-quote details.r9-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  color: #105c9f;
+  font-size: 15px;
+  font-weight: 550;
+  list-style: none;
+}
+html body #main.s4-page .r9-quote details.r9-more > summary::-webkit-details-marker { display: none; }
+html body #main.s4-page .r9-quote details.r9-more > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #1A6EC8;
+  font-size: 16px;
+  line-height: 1;
+}
+html body #main.s4-page .r9-quote details.r9-more[open] > summary::before { content: "\2212"; }
+html body #main.s4-page .r9-quote details.r9-more > summary:focus-visible {
+  outline: 3px solid #1A6EC8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+html body #main.s4-page .r9-quote details.r9-more .r9-more-body {
+  display: grid;
+  gap: 14px;
+  padding-top: 6px;
+}
+@media (max-width: 375px) {
+  html body #main.s4-page .r9-quote .r9-line-chips .qf-chip-row label {
+    min-width: 0 !important;
+    padding: 0 16px !important;
+  }
+}
+html body #main.s4-page form.wizard.r9-quote .r9-line-chips .qf-chip-row label {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+html body #main.s4-page form.wizard.r9-quote .r9-line-chips .qf-chip-row {
+  display: flex !important;
+  grid-template-columns: none !important;
+}

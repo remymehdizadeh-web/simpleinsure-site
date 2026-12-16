@@ -1,18 +1,14 @@
 (function(){
   "use strict";
   var d=document;
-  var sel=d.getElementById("gq-line");
-  if(sel){
+  var chips=[].slice.call(d.querySelectorAll('input[name="line_choice"][data-key]'));
+  if(chips.length){
     var raw="";try{raw=new URLSearchParams(location.search).get("line")||new URLSearchParams(location.search).get("type")||""}catch(e){}
     if(/^[a-z0-9-]{1,40}$/.test(raw)){
-      var opts=[].slice.call(sel.options),hit=null;
-      for(var i=0;i<opts.length;i++){
-        var o=opts[i];if(!o.value)continue;
-        if(o.getAttribute("data-key")===raw){hit=o;break}
-        var al=(o.getAttribute("data-alias")||"").split(/\s+/);
-        if(!hit&&al.indexOf(raw)!==-1)hit=o;
-      }
-      if(hit)sel.value=hit.value;
+      var hit=null;
+      for(var i=0;i<chips.length;i++){if(chips[i].getAttribute("data-key")===raw){hit=chips[i];break}}
+      if(!hit){for(var j=0;j<chips.length;j++){var al=(chips[j].getAttribute("data-alias")||"").split(/\s+/);if(al.indexOf(raw)!==-1){hit=chips[j];break}}}
+      if(hit)hit.checked=true;
     }
   }
   var dlg=d.getElementById("r9-cb-dialog");
