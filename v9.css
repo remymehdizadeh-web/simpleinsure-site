@@ -2768,3 +2768,152 @@ html body #main.s4-page .s4-bop-fit details p {
   html body #main.s4-page address.cc-office { grid-template-columns: minmax(0, 1fr) !important; }
   html body #main.s4-page address.cc-office > * { overflow-wrap: normal !important; word-break: normal !important; white-space: nowrap !important; }
 }
+
+@layer r9-mast {
+/* 13. Glass navbar over dark heroes, solid white after scrolling */
+html body.r9-glass:not(.r9-x) header.site-header > .bar::before {
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease !important;
+}
+
+html body.r9-glass:not(.nav-open) header.site-header > .bar::before {
+  background: rgba(8, 28, 50, .34) !important;
+  border-color: rgba(255, 255, 255, .26) !important;
+  box-shadow: none !important;
+}
+@supports ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  html body.r9-glass:not(.nav-open) header.site-header > .bar::before {
+    -webkit-backdrop-filter: blur(16px) saturate(1.25) !important;
+    backdrop-filter: blur(16px) saturate(1.25) !important;
+  }
+}
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  html body.r9-glass:not(.nav-open) header.site-header > .bar::before {
+    background: rgba(8, 28, 50, .74) !important;
+  }
+}
+html body.r9-glass:not(.nav-open) .site-header .logo img {
+  filter: brightness(0) invert(1) !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .bar .nav-desk > a,
+html body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top,
+html body.r9-glass:not(.nav-open) .site-header .bar .nav-actions .phone-full,
+html body.r9-glass:not(.nav-open) .site-header .nav-btn {
+  color: #fff !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .bar .nav-desk > a:hover,
+html body.r9-glass:not(.nav-open) .site-header .bar .drop:is(:hover,:focus-within,.is-open) > a.nav-top {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .bar .nav-desk > a[aria-current="page"] {
+  background: rgba(255, 255, 255, .18) !important;
+  color: #fff !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top::after {
+  filter: brightness(0) invert(1);
+}
+html body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic,
+html body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic::before,
+html body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic::after {
+  background: #fff !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .nav-btn {
+  border-color: rgba(255, 255, 255, .45) !important;
+}
+html body.r9-glass:not(.nav-open) header.site-header :is(a,button):focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
+}
+html body.r9-glass:not(.nav-open) .site-header .logo img,
+html body.r9-glass .site-header .bar :is(a,button) {
+  transition: color .3s ease, background-color .3s ease, filter .3s ease;
+}
+
+/* solid state */
+html.r9-solid body.r9-glass:not(.nav-open) header.site-header > .bar::before,
+html.nav-open body.r9-glass header.site-header > .bar::before {
+  background: #fff !important;
+  border-color: rgba(10, 37, 64, .11) !important;
+  box-shadow: 0 2px 5px rgba(10, 37, 64, .035), 0 8px 24px rgba(10, 37, 64, .08) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .logo img,
+html.nav-open body.r9-glass .site-header .logo img {
+  filter: none !important;
+}
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .nav-desk > a,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .nav-actions .phone-full,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .nav-btn {
+  color: #0A2540 !important;
+}
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .nav-desk > a:hover,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .drop:is(:hover,:focus-within,.is-open) > a.nav-top {
+  background: #eef4fa !important;
+  color: #0A2540 !important;
+}
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top::after { filter: none; }
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic::before,
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .nav-btn .nav-ic::after {
+  background: #0A2540 !important;
+}
+html.r9-solid body.r9-glass:not(.nav-open) .site-header .nav-btn { border-color: rgba(10, 37, 64, .16) !important; }
+html.r9-solid body.r9-glass:not(.nav-open) header.site-header :is(a,button):focus-visible {
+  outline: 3px solid #1564B2 !important;
+  outline-offset: 3px !important;
+}
+/* open mobile menu stays solid white */
+html.nav-open body header.site-header > .bar::before { background: #fff !important; }
+html.nav-open body #sheet.sheet { background: #fff !important; background-image: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body.r9-glass header.site-header > .bar::before,
+  html body.r9-glass .site-header .logo img,
+  html body.r9-glass .site-header .bar :is(a,button) { transition: none !important; }
+}
+
+/* 14. Home hero fills the first screen; smaller, lighter H1 */
+html body #main.s4-page.v7-home .v7-stage {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+}
+@media (max-width: 640px) {
+  html body #main.s4-page.v7-home .v7-stage {
+    min-height: 580px !important;
+    min-height: max(580px, 100svh) !important;
+  }
+}
+html body #main.s4-page.v7-home #home-h {
+  font-size: clamp(52px, 5.5vw, 79px) !important;
+  font-weight: 450 !important;
+  --v8-weight: 450 !important;
+}
+@media (max-width: 640px) {
+  html body #main.s4-page.v7-home #home-h {
+    font-size: clamp(32px, 10.4vw, 46px) !important;
+  }
+}
+
+/* 15. Rise into view below the hero */
+@media (prefers-reduced-motion: no-preference) {
+  html body #main.s4-page .r9-rise:not(.r9-rise-in) { opacity: 0; transform: translateY(22px); }
+  html body #main.s4-page .r9-rise { transition: opacity .7s cubic-bezier(.22,.68,.24,1), transform .7s cubic-bezier(.22,.68,.24,1); }
+  html body #main.s4-page .r9-rise-group:not(.r9-rise-in) > .r9-rise-kid { opacity: 0; transform: translateY(20px); }
+  html body #main.s4-page .r9-rise-kid { transition: opacity .65s cubic-bezier(.22,.68,.24,1) var(--r9-rise-delay, 0ms), transform .65s cubic-bezier(.22,.68,.24,1) var(--r9-rise-delay, 0ms); }
+}
+
+}
+@layer r9-mast {
+  html body.r9-glass:not(.nav-open) .site-header .bar .drop.is-here > a.nav-top,
+  html body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top[aria-current] {
+    background: rgba(255, 255, 255, .18) !important;
+    color: #fff !important;
+  }
+  html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .drop.is-here > a.nav-top,
+  html.r9-solid body.r9-glass:not(.nav-open) .site-header .bar .drop > a.nav-top[aria-current] {
+    background: #e9f2fb !important;
+    color: #105c9f !important;
+  }
+}
