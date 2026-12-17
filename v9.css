@@ -3163,3 +3163,66 @@ html body #main.s4-page.v7-home .v7-cover-base .v7-promise {
     }
   }
 }
+
+/* 21. Hero fix round 2 (Dec 17): home hero copy centered both ways in the area below the navbar, H1 stretched to about 2 lines on desktop */
+html body #main.s4-page.v7-home .v7-cover-grid {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 28px !important;
+  padding-top: 80px !important;
+  padding-bottom: 0 !important;
+  text-align: center !important;
+}
+html body #main.s4-page.v7-home .v7-cover-title {
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #main.s4-page.v7-home .v7-cover-title .v7-label {
+  justify-content: center !important;
+}
+html body #main.s4-page.v7-home #home-h {
+  text-align: center !important;
+  margin-inline: auto !important;
+  text-wrap: balance;
+}
+html body #main.s4-page.v7-home #home-h > span {
+  display: inline !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base {
+  align-items: center !important;
+  text-align: center !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base .v7-promise {
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base .v7-actions {
+  justify-content: center !important;
+  margin-inline: auto !important;
+}
+@media (max-width: 640px) {
+  html body #main.s4-page.v7-home .v7-cover-grid {
+    gap: 20px !important;
+    padding-top: 68px !important;
+    padding-bottom: 0 !important;
+  }
+  html body #main.s4-page.v7-home .v7-cover-title .v7-label {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    letter-spacing: .05em !important;
+  }
+}
+
+/* 22. Hero fix round 2: soft centered shade so the centered copy stays readable over the lighter right side of the photo */
+html body #main.s4-page.v7-home .v7-stage-media::after {
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 54%, rgba(4, 19, 33, .66) 0%, rgba(4, 19, 33, .5) 45%, rgba(4, 19, 33, .18) 75%, rgba(4, 19, 33, 0) 100%),
+    linear-gradient(0deg, rgba(4, 19, 33, .9) 0%, rgba(4, 19, 33, .62) 34%, rgba(4, 19, 33, .12) 68%, rgba(4, 19, 33, 0) 100%),
+    linear-gradient(104deg, rgba(7, 28, 48, .82), rgba(7, 28, 48, .55) 32%, rgba(7, 28, 48, .2) 68%, rgba(7, 28, 48, .04)),
+    linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
+}
