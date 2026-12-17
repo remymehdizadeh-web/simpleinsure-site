@@ -45,7 +45,10 @@
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.simpleinsure.co/#agency","name":"SimpleINSURE Brokerage LLC","legalName":"SimpleINSURE Brokerage LLC","alternateName":"SimpleINSURE","description":"Independent New York insurance broker for apartment, mixed-use and commercial building owners in New York City, Nassau County and Suffolk County. Also places contractor, restaurant, small business and personal insurance.","url":"https://www.simpleinsure.co/","logo":"https://www.simpleinsure.co/img/simpleinsure-wordmark.png","image":"https://www.simpleinsure.co/img/og.png","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","address":{"@type":"PostalAddress","streetAddress":"900 Stewart Ave, Suite 210","addressLocality":"Garden City","addressRegion":"NY","postalCode":"11530","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"areaServed":[{"@type":"City","name":"New York City"},{"@type":"AdministrativeArea","name":"Manhattan, New York"},{"@type":"AdministrativeArea","name":"Brooklyn, New York"},{"@type":"AdministrativeArea","name":"Queens, New York"},{"@type":"AdministrativeArea","name":"The Bronx, New York"},{"@type":"AdministrativeArea","name":"Staten Island, New York"},{"@type":"AdministrativeArea","name":"Nassau County, New York"},{"@type":"AdministrativeArea","name":"Suffolk County, New York"}],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","areaServed":"US-NY","availableLanguage":"English"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"New York insurance broker license (property and casualty)","identifier":"BR-1984615","recognizedBy":{"@type":"GovernmentOrganization","name":"New York State Department of Financial Services"}},"knowsAbout":["Apartment building insurance","Mixed-use building insurance","Commercial property insurance","Landlord insurance","Co-op and condo building insurance","Loss of rents coverage","General liability insurance","Commercial umbrella insurance","Restaurant insurance","Contractor insurance","Workers compensation insurance","Businessowners policy","Homeowners insurance","Personal umbrella insurance"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Building owner insurance","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apartment building insurance","url":"https://www.simpleinsure.co/new-york-building-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mixed-use building insurance","url":"https://www.simpleinsure.co/nyc-mixed-use-building-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landlord insurance","url":"https://www.simpleinsure.co/landlord-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Real Estate Program","url":"https://www.simpleinsure.co/real-estate-program/"}}]},"sameAs":["https://nextdoor.com/page/simpleinsure-garden-city-ny/","https://www.google.com/maps/place/?q=place_id:ChIJ--yzpqQ1h00RXoK6s7gIWR4"]}]}</script>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18528347675"></script>
+<script>
+// Only the live site sends data to Google Analytics and Google Ads. Preview and local builds load no Google tag.
+(function(){var h=String(location.hostname||"").toLowerCase();if(h!=="www.simpleinsure.co"&&h!=="simpleinsure.co"){window["ga-disable-G-ZQH2G4PPLQ"]=true;window["ga-disable-AW-18528347675"]=true;return;}var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=AW-18528347675";document.head.appendChild(s);})();
+</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -65,6 +68,8 @@ if (window.top === window.self) {
       sessionStorage.removeItem('si_submitted');
       sessionStorage.removeItem('si_lead_id');
       gtag('event', 'conversion', {'send_to': 'AW-18528347675/PTnLCK3M2aodEJvMgINF'});
+      // GA4 lead event. form_submit is a GA4 key event. Same conditions as the Ads hit above, so it counts once per delivered send.
+      gtag('event', 'form_submit', {'form_page': '/thank-you/', 'transport_type': 'beacon'});
     } else {
       sessionStorage.removeItem('si_submitted');
       sessionStorage.removeItem('si_lead_id');
@@ -203,6 +208,7 @@ if (window.top === window.self) {
 </footer>
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
+<script src="../si-track.js?v=1" defer></script>
 <script src="../attrib.js?v=1" defer></script>
 <script src="../v2.js?v=3" defer></script>
 <script src="../v4.js?v=1" defer></script>

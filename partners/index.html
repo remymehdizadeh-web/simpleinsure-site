@@ -25,7 +25,10 @@
 <link rel="stylesheet" href="../r8.css?v=1">
 <link rel="stylesheet" href="../v9.css?v=7">
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18528347675"></script>
+<script>
+// Only the live site sends data to Google Analytics and Google Ads. Preview and local builds load no Google tag.
+(function(){var h=String(location.hostname||"").toLowerCase();if(h!=="www.simpleinsure.co"&&h!=="simpleinsure.co"){window["ga-disable-G-ZQH2G4PPLQ"]=true;window["ga-disable-AW-18528347675"]=true;return;}var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=AW-18528347675";document.head.appendChild(s);})();
+</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -264,6 +267,7 @@ f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('
 </footer>
 <a class="quote-sticky" href="../quote/">Get a quote</a>
 <script src="../site.js?v=56" defer></script>
+<script src="../si-track.js?v=1" defer></script>
 <script src="../attrib.js?v=1" defer></script>
 <script src="../v2.js?v=3" defer></script>
 <script src="../v4.js?v=1" defer></script>
