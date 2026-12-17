@@ -3114,3 +3114,52 @@ html body #main.s4-page form.wizard.r9-quote .r9-line-chips .qf-chip-row {
   display: flex !important;
   grid-template-columns: none !important;
 }
+
+/* 20. Hero fix Dec 17: home hero copy moved up to sit just above center, H1 about 15 percent bigger */
+html body #main.s4-page.v7-home .v7-cover-grid {
+  justify-content: center !important;
+  gap: 30px !important;
+  padding-top: 96px !important;
+  padding-bottom: clamp(120px, 18vh, 190px) !important;
+}
+html body #main.s4-page.v7-home #home-h {
+  font-size: clamp(58px, 6.3vw, 91px) !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base {
+  gap: 26px !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base .v7-promise {
+  font-size: 20px !important;
+}
+@media (max-width: 640px) {
+  html body #main.s4-page.v7-home .v7-cover-grid {
+    gap: 20px !important;
+    padding-top: 84px !important;
+    padding-bottom: clamp(80px, 16vh, 150px) !important;
+  }
+  html body #main.s4-page.v7-home #home-h {
+    font-size: clamp(36px, 11.8vw, 52px) !important;
+  }
+  html body #main.s4-page.v7-home .v7-cover-base {
+    gap: 18px !important;
+  }
+  html body #main.s4-page.v7-home .v7-cover-base .v7-promise {
+    font-size: 17px !important;
+  }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  html body #main.s4-page.v7-home .v7-cover-grid {
+    padding-bottom: 48px !important;
+  }
+}
+/* The home H1 size is set with !important inside @layer r9-mast, so the new size goes in the same layer */
+@layer r9-mast {
+  html body #main.s4-page.v7-home #home-h {
+    font-size: clamp(58px, 6.3vw, 91px) !important;
+  }
+  @media (max-width: 640px) {
+    html body #main.s4-page.v7-home #home-h {
+      font-size: clamp(36px, 11.8vw, 52px) !important;
+    }
+  }
+}
