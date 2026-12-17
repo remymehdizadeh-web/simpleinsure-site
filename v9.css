@@ -3226,3 +3226,64 @@ html body #main.s4-page.v7-home .v7-stage-media::after {
     linear-gradient(104deg, rgba(7, 28, 48, .82), rgba(7, 28, 48, .55) 32%, rgba(7, 28, 48, .2) 68%, rgba(7, 28, 48, .04)),
     linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
 }
+
+/* 23. Hero fix round 3 (Dec 17): back to left aligned, lined up with the logo, still vertically centered below the navbar */
+html body #main.s4-page.v7-home .v7-cover-grid {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+html body #main.s4-page.v7-home .v7-cover-title {
+  align-items: flex-start !important;
+  justify-items: start !important;
+  max-width: 60% !important;
+  margin-inline: 0 !important;
+  text-align: left !important;
+}
+html body #main.s4-page.v7-home .v7-cover-title .v7-label {
+  justify-content: flex-start !important;
+}
+html body #main.s4-page.v7-home #home-h {
+  text-align: left !important;
+  margin-inline: 0 !important;
+  text-wrap: pretty;
+}
+html body #main.s4-page.v7-home .v7-cover-base {
+  align-items: flex-start !important;
+  text-align: left !important;
+  max-width: 60% !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base .v7-promise {
+  margin-inline: 0 !important;
+  text-align: left !important;
+}
+html body #main.s4-page.v7-home .v7-cover-base .v7-actions {
+  justify-content: flex-start !important;
+  margin-inline: 0 !important;
+}
+@media (max-width: 900px) {
+  html body #main.s4-page.v7-home .v7-cover-base {
+    max-width: 100% !important;
+  }
+}
+@media (min-width: 901px) {
+  html body #main.s4-page.v7-home .v7-cover-title {
+    max-width: 68% !important;
+  }
+}
+
+/* 24. Hero fix round 3: shade sits behind the left side text; right side buildings stay clear */
+html body #main.s4-page.v7-home .v7-stage-media::after {
+  background:
+    linear-gradient(90deg, rgba(4, 19, 33, .8) 0%, rgba(4, 19, 33, .74) 45%, rgba(4, 19, 33, .72) 68%, rgba(4, 19, 33, .26) 86%, rgba(4, 19, 33, 0) 96%),
+    linear-gradient(0deg, rgba(4, 19, 33, .78) 0%, rgba(4, 19, 33, .4) 30%, rgba(4, 19, 33, .06) 60%, rgba(4, 19, 33, 0) 100%),
+    linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
+}
+
+@media (max-width: 640px) {
+  html body #main.s4-page.v7-home .v7-stage-media::after {
+    background:
+      linear-gradient(90deg, rgba(4, 19, 33, .7) 0%, rgba(4, 19, 33, .62) 55%, rgba(4, 19, 33, .4) 80%, rgba(4, 19, 33, .22) 100%),
+      linear-gradient(0deg, rgba(4, 19, 33, .86) 0%, rgba(4, 19, 33, .62) 38%, rgba(4, 19, 33, .42) 62%, rgba(4, 19, 33, .3) 100%),
+      linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
+  }
+}
