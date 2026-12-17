@@ -3287,3 +3287,26 @@ html body #main.s4-page.v7-home .v7-stage-media::after {
       linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
   }
 }
+
+/* 25. ChatGPT ad landing pages (Dec 17): short callback form in the hero of landlord, contractor, restaurant and BOP pages */
+html body #main.s4-page .cg-hero-form { width: 100%; max-width: 560px; min-width: 0; }
+html body #main.s4-page .cg-hero-form form.wizard.qf { width: 100%; max-width: none; }
+html body #main.s4-page .cg-hero-photo { margin-top: clamp(20px, 3vw, 36px); }
+html body #main.s4-page .cg-hero-photo .s4-media { width: 100%; aspect-ratio: 2.4; --s4-ratio: 2.4; --s4-position: 50% 58%; }
+@media (max-width: 900px) {
+  html body #main.s4-page .cg-hero-photo .s4-media { aspect-ratio: 1.6; --s4-ratio: 1.6; }
+}
+@media (min-width: 901px) {
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 520px);
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > :is(.s4-crumbs, .s4-hero__foot) { grid-column: 1 / -1; }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > .s4-hero__copy { grid-column: 1; align-self: center; }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > .cg-hero-form { grid-column: 2; grid-row: 2; align-self: center; max-width: none; }
+}
+@media (max-width: 900px) {
+  html body #main.s4-page .cg-hero-form { max-width: none; margin-top: 22px; }
+}
