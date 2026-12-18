@@ -3287,3 +3287,72 @@ html body #main.s4-page.v7-home .v7-stage-media::after {
       linear-gradient(180deg, rgba(7, 28, 48, .3), transparent 40%) !important;
   }
 }
+
+/* 25. ChatGPT ad landing pages (Dec 17): short callback form in the hero of landlord, contractor, restaurant and BOP pages */
+html body #main.s4-page .cg-hero-form { width: 100%; max-width: 560px; min-width: 0; }
+html body #main.s4-page .cg-hero-form form.wizard.qf { width: 100%; max-width: none; }
+html body #main.s4-page .cg-hero-photo { margin-top: clamp(20px, 3vw, 36px); }
+html body #main.s4-page .cg-hero-photo .s4-media { width: 100%; aspect-ratio: 2.4; --s4-ratio: 2.4; --s4-position: 50% 58%; }
+@media (max-width: 900px) {
+  html body #main.s4-page .cg-hero-photo .s4-media { aspect-ratio: 1.6; --s4-ratio: 1.6; }
+}
+@media (min-width: 901px) {
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 520px);
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > :is(.s4-crumbs, .s4-hero__foot) { grid-column: 1 / -1; }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > .s4-hero__copy { grid-column: 1; align-self: center; }
+  html body #main.s4-page .s4-hero > .s4-wrap:has(> .cg-hero-form) > .cg-hero-form { grid-column: 2; grid-row: 2; align-self: center; max-width: none; }
+}
+@media (max-width: 900px) {
+  html body #main.s4-page .cg-hero-form { max-width: none; margin-top: 22px; }
+}
+
+/* 26. Mobile masthead fix (Dec 18, Remy: "Get a quote" on the mobile nav looks weird and is very close to the logo).
+   The <=980px nav-actions grid kept a third column sized for the old Client Center button, which is no longer in the header.
+   "Get a quote" landed in column 1 right beside the logo, with the empty column between it and the menu button.
+   Now two columns: the button sits next to the menu button on the right, single line, with normal side padding. Desktop (>=981px) unchanged. */
+@layer r9-mast {
+  @media (max-width: 980px) {
+    html body header.site-header .bar .nav-actions {
+      grid-template-columns: max-content 44px !important;
+      gap: 6px !important;
+    }
+    html body header.site-header .nav-actions a.btn.btn-sm {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      justify-self: end !important;
+      width: auto !important;
+      max-width: none !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 16px !important;
+      font-size: 14px !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+    }
+    html body header.site-header .nav-actions .nav-btn {
+      grid-column: 2 !important;
+    }
+  }
+  @media (max-width: 374px) {
+    /* Small phones: keep the logo from growing into the button so the gap stays clear */
+    html body header.site-header > .bar .logo img {
+      width: auto !important;
+      max-width: min(100%, 118px) !important;
+    }
+  }
+  @media (max-width: 359px) {
+    html body header.site-header .nav-actions a.btn.btn-sm {
+      padding: 0 12px !important;
+      font-size: 13px !important;
+    }
+    html body header.site-header > .bar .logo img {
+      max-width: min(100%, 104px) !important;
+    }
+  }
+}
