@@ -72,6 +72,7 @@ if (window.top === window.self) {
       gtag('event', 'conversion', {'send_to': 'AW-18528347675/PTnLCK3M2aodEJvMgINF'});
       // GA4 lead event. form_submit is a GA4 key event. Same conditions as the Ads hit above, so it counts once per delivered send.
       gtag('event', 'form_submit', {'form_page': '/thank-you/', 'transport_type': 'beacon'});
+      gtag('event', 'generate_lead', {'form_page': '/thank-you/', 'transport_type': 'beacon'});
     } else {
       sessionStorage.removeItem('si_submitted');
       sessionStorage.removeItem('si_lead_id');

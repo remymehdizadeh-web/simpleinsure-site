@@ -36,6 +36,11 @@
           lead_path: "handoff",
           transport_type: "beacon"
         });
+        orig.call(window, "event", "generate_lead", {
+          form_page: location.pathname,
+          lead_path: "handoff",
+          transport_type: "beacon"
+        });
       }
     } catch (err) {}
     return orig.apply(this, arguments);
