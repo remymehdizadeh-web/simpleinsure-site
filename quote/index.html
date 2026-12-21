@@ -63,6 +63,16 @@
 .quote-flow .wizard-nav [data-back]{min-height:48px}
 .quote-flow .done{margin-top:22px}
 .q-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.building-intake{margin-top:8px}
+.building-intake .progress{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px}
+.building-intake .step-title{margin-top:8px}
+.building-intake .step-note{margin-top:8px}
+.building-intake .meter{height:4px;background:var(--line-strong);margin:0 0 22px}
+.building-intake .meter i{display:block;height:4px;background:var(--navy);width:20%}
+.building-intake-switch{margin:0 0 18px}
+.building-intake-switch button{background:none;border:0;padding:0;color:var(--navy);font:inherit;font-weight:640;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bi-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media (min-width:720px){.bi-grid{grid-template-columns:1fr 1fr}}
 @media (min-width:720px){
   .q-lines{grid-template-columns:1fr 1fr}
   .q-contact .q-lines{grid-template-columns:1fr 1fr 1fr}
@@ -198,6 +208,7 @@ f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('
         <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Quote%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
         <h2 class="step-title r9-q-title" data-step-heading tabindex="-1">Tell us what to quote</h2>
         <p class="step-note">A few details is all we need. Or ask us to call you.</p>
+        <p class="building-intake-switch"><button type="button" id="open-building-intake">Insuring a commercial building? Use the 5-step building intake</button></p>
         <fieldset class="qf-chips r9-line-chips"><legend>What do you want to insure? <span>Optional</span></legend><div class="qf-chip-row"><input type="radio" name="line_choice" id="gq-line-home" value="Home" data-field="What to insure" data-key="home" data-alias="personal condo renters"><label for="gq-line-home">Home</label><input type="radio" name="line_choice" id="gq-line-auto" value="Auto" data-field="What to insure" data-key="auto" data-alias="commercial-auto"><label for="gq-line-auto">Auto</label><input type="radio" name="line_choice" id="gq-line-business" value="Business" data-field="What to insure" data-key="business" data-alias="gl professional workers-comp restaurant hospitality contractor construction"><label for="gq-line-business">Business</label><input type="radio" name="line_choice" id="gq-line-building" value="Building" data-field="What to insure" data-key="building" data-alias="landlord real-estate commercial-property"><label for="gq-line-building">Building</label><input type="radio" name="line_choice" id="gq-line-other" value="Other" data-field="What to insure" data-key="other" data-alias="unsure umbrella"><label for="gq-line-other">Other</label></div></fieldset>
         <div class="r9-q-grid">
         <div class="q-field r9-qf"><label for="gq-name">Name</label><input id="gq-name" name="name" type="text" autocomplete="name" required data-field="Name" data-error="Add your name." maxlength="80" aria-describedby="gq-name-err"><p class="field-error" id="gq-name-err" role="alert" hidden></p></div>
@@ -230,6 +241,114 @@ f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('
         </div>
       </div>
     </form>
+
+            <div id="building-intake" class="building-intake" hidden>
+              <p class="building-intake-switch"><button type="button" id="close-building-intake">Need a home, auto, or general quote instead?</button></p>
+              <form class="wizard quote-flow" id="building-intake-form" method="post" enctype="multipart/form-data" data-subject="[Quote-Ready Web Lead] Commercial building" data-subject-exact data-final="Send building intake" data-fallback-email="info@simpleinsure.co" data-require-thanks data-focus-step novalidate>
+                <input type="hidden" name="reason" value="building-intake" data-field="Request">
+                <input type="hidden" name="source" value="https://www.simpleinsure.co/quote/" data-field="Source">
+                <input type="hidden" name="utm_source" data-field="utm_source" value="">
+                <input type="hidden" name="utm_medium" data-field="utm_medium" value="">
+                <input type="hidden" name="utm_campaign" data-field="utm_campaign" value="">
+                <input type="hidden" name="utm_term" data-field="utm_term" value="">
+                <input type="hidden" name="utm_content" data-field="utm_content" value="">
+                <input type="hidden" name="gclid" data-field="gclid" value="">
+                <input type="hidden" id="building-intake-source" name="Lead source" data-field="Lead source" data-attr="source" value="">
+                <input type="hidden" id="building-intake-landing" name="Landing page" data-field="Landing page" data-attr="landing" value="">
+                <input type="hidden" id="building-intake-referrer" name="Referrer" data-field="Referrer" data-attr="referrer" value="">
+                <input type="hidden" id="building-intake-click" name="Ad click id" data-field="Ad click id" data-attr="click" value="">
+                <noscript><p class="qf-sub">If the form does not send, email <a href="mailto:info@simpleinsure.co?subject=Quote%20request">info@simpleinsure.co</a> or call <a href="tel:+15162267969">(516) 226-7969</a>.</p></noscript>
+                <p class="progress"><span data-stepcount>1 of 5</span><span data-steplabel>Property</span></p>
+                <div class="meter" aria-hidden="true"><i></i></div>
+
+                <div data-step="1" data-label="Property" data-error="Complete the property and entity details.">
+                  <h2 class="step-title" data-step-heading tabindex="-1">Property and entity</h2>
+                  <p class="step-note">Share the building once so we can shop New York markets without a long email chain.</p>
+                  <div class="q-field"><label for="bi-address">Property street address</label><input id="bi-address" name="address" type="text" required data-field="Property street address" data-error="Add the property street address." maxlength="160"><p class="field-error" role="alert" hidden></p></div>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-borough">Borough / County</label><select id="bi-borough" name="borough_county" required data-field="Borough / County" data-error="Choose a borough or county."><option value="">Choose one</option><option>Brooklyn (Kings)</option><option>Queens</option><option>Manhattan</option><option>Bronx</option><option>Staten Island</option><option>Nassau County</option><option>Suffolk County</option><option>Other NY</option></select><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-type">Property type</label><select id="bi-type" name="property_type" required data-field="Property type" data-error="Choose a property type."><option value="">Choose one</option><option>Mixed-Use</option><option>Multifamily</option><option>Condo-Co-op</option><option>Vacant Commercial</option><option>Other Commercial</option></select><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-entity">Named insured LLC / owner</label><input id="bi-entity" name="named_insured" type="text" required data-field="Named insured LLC / owner" data-error="Add the named insured." maxlength="120"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-eff">Target effective date</label><input id="bi-eff" name="effective_date" type="date" required data-field="Target effective date" data-error="Add the target effective date."><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                </div>
+
+                <div data-step="2" data-label="Units" data-error="Complete the unit, tenant, and vacancy details." hidden>
+                  <h2 class="step-title" data-step-heading tabindex="-1">Units, tenants, and vacancy</h2>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-res">Residential unit count</label><input id="bi-res" name="res_units" type="number" min="0" required data-field="Residential unit count" data-error="Add the residential unit count."><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-comm">Commercial unit count</label><input id="bi-comm" name="comm_units" type="number" min="0" required data-field="Commercial unit count" data-error="Add the commercial unit count."><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="q-field"><label for="bi-pct">Commercial % of square feet</label><input id="bi-pct" name="comm_pct" type="text" required data-field="Commercial % of square feet" data-error="Add the commercial percentage of square feet." maxlength="20" placeholder="e.g. 25%"><p class="field-error" role="alert" hidden></p></div>
+                  <div class="q-field"><label for="bi-ops">Ground-floor commercial operations</label><select id="bi-ops" name="comm_operations" required data-field="Ground-floor commercial operations" data-error="Choose the commercial operations."><option value="">Choose one</option><option>Retail</option><option>Office</option><option>Restaurant with cooking</option><option>Vacant</option><option>None / residential only</option></select><p class="field-error" role="alert" hidden></p></div>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-occ">Occupancy %</label><input id="bi-occ" name="occupancy" type="text" required data-field="Occupancy %" data-error="Add the occupancy percentage." maxlength="20" placeholder="e.g. 100%"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-vac">Vacant unit details</label><input id="bi-vac" name="vacancy_details" type="text" data-field="Vacant unit details" maxlength="240" placeholder="Leave blank if fully occupied"><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                </div>
+
+                <div data-step="3" data-label="Updates" data-error="Complete the building updates and protection details." hidden>
+                  <h2 class="step-title" data-step-heading tabindex="-1">Building updates and protection</h2>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-year">Year built</label><input id="bi-year" name="year_built" type="number" min="1800" max="2026" required data-field="Year built" data-error="Add the year built."><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-sqft">Total square feet</label><input id="bi-sqft" name="sq_ft" type="number" min="1" required data-field="Total square feet" data-error="Add the total square feet."><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="q-field"><label for="bi-const">Construction type</label><select id="bi-const" name="construction" required data-field="Construction type" data-error="Choose the construction type."><option value="">Choose one</option><option>Masonry</option><option>Frame</option><option>Fire Resistive</option></select><p class="field-error" role="alert" hidden></p></div>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-roof">Roof update year</label><input id="bi-roof" name="update_roof" type="text" required data-field="Roof update year" data-error="Add the roof update year." maxlength="20"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-plumb">Plumbing update year</label><input id="bi-plumb" name="update_plumbing" type="text" required data-field="Plumbing update year" data-error="Add the plumbing update year." maxlength="20"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-elec">Electrical update year</label><input id="bi-elec" name="update_electrical" type="text" required data-field="Electrical update year" data-error="Add the electrical update year." maxlength="20"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-heat">Heating update year</label><input id="bi-heat" name="update_heating" type="text" required data-field="Heating update year" data-error="Add the heating update year." maxlength="20"><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-sprink">Sprinklers</label><select id="bi-sprink" name="sprinklers" required data-field="Sprinklers" data-error="Choose the sprinkler status."><option value="">Choose one</option><option>Yes</option><option>No</option><option>Partial</option></select><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-alarm">Central station fire / burglar alarm</label><select id="bi-alarm" name="alarms" required data-field="Central station fire / burglar alarm" data-error="Choose the alarm status."><option value="">Choose one</option><option>Central station fire</option><option>Central station fire and burglar</option><option>Local only</option><option>None</option></select><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                </div>
+
+                <div data-step="4" data-label="Coverage" data-error="Complete the coverage details." hidden>
+                  <h2 class="step-title" data-step-heading tabindex="-1">Coverage and documents</h2>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-limit">Desired building limit</label><input id="bi-limit" name="building_limit" type="text" required data-field="Desired building limit" data-error="Add the desired building limit or Match Current." maxlength="40" placeholder="e.g. Match Current"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-rents">Loss of rents needed</label><select id="bi-rents" name="loss_of_rents" required data-field="Loss of rents needed" data-error="Choose whether loss of rents is needed."><option value="">Choose one</option><option>Yes</option><option>No</option></select><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="q-field"><label for="bi-umb">Umbrella limit</label><select id="bi-umb" name="umbrella_limit" required data-field="Umbrella limit" data-error="Choose an umbrella limit."><option value="">Choose one</option><option>$1M</option><option>$2M</option><option>$5M</option><option>$10M</option><option>None</option></select><p class="field-error" role="alert" hidden></p></div>
+                  <div class="q-field"><label for="bi-claims">Claims in last 5 years</label><select id="bi-claims" name="claims_5yr" required data-field="Claims in last 5 years" data-error="Choose whether there were claims in the last 5 years."><option value="">Choose one</option><option>Yes</option><option>No</option></select><p class="field-error" role="alert" hidden></p></div>
+                  <div class="q-field"><label for="bi-claims-sum">Claim summary <span class="opt">Optional</span></label><textarea id="bi-claims-sum" name="claims_summary" data-field="Claim summary" maxlength="600" rows="3" placeholder="Date, type, and amount if there were claims"></textarea></div>
+                  <div class="qf-field qf-file"><label for="bi-files">Current declarations page and loss runs <span>Optional</span></label><input id="bi-files" name="declarations" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*" multiple><p class="qf-hint">PDF or photo, up to 10 MB.</p></div>
+                </div>
+
+                <div data-step="5" data-label="Contact" data-error="Add your name, phone, email, and preferred contact method." hidden>
+                  <h2 class="step-title" data-step-heading tabindex="-1">Contact and submit</h2>
+                  <div class="bi-grid">
+                    <div class="q-field"><label for="bi-name">Full name</label><input id="bi-name" name="name" type="text" autocomplete="name" required data-field="Name" data-error="Add your name." maxlength="80"><p class="field-error" role="alert" hidden></p></div>
+                    <div class="q-field"><label for="bi-phone">Phone</label><input id="bi-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-field="Phone" data-check="phone" data-error="Add a phone number." maxlength="20"><p class="field-error" role="alert" hidden></p></div>
+                  </div>
+                  <div class="q-field"><label for="bi-email">Email</label><input id="bi-email" name="email" type="email" autocomplete="email" required data-field="Email" data-check="email" data-error="Add an email address." maxlength="80"><p class="field-error" role="alert" hidden></p></div>
+                  <fieldset class="qf-chips"><legend>Preferred contact method</legend><div class="qf-chip-row"><input type="radio" name="preferred_contact" id="bi-call" value="Call" required data-field="Preferred contact method" data-error="Choose a preferred contact method."><label for="bi-call">Call</label><input type="radio" name="preferred_contact" id="bi-text" value="Text" data-field="Preferred contact method"><label for="bi-text">Text</label><input type="radio" name="preferred_contact" id="bi-emailpref" value="Email" data-field="Preferred contact method"><label for="bi-emailpref">Email</label></div><p class="field-error" role="alert" hidden></p></fieldset>
+                  <div class="q-field"><label for="bi-notes">Mortgagee / closing deadline notes <span class="opt">Optional</span></label><textarea id="bi-notes" name="mortgagee_notes" data-field="Mortgagee / closing deadline notes" maxlength="600" rows="3"></textarea></div>
+                  <p class="q-consent">By submitting, you agree we may contact you about your quote request. <a href="../legal/">Privacy and licenses</a></p>
+                </div>
+
+                <p class="form-error" role="alert" hidden></p>
+                <div class="wizard-nav">
+                  <button type="button" class="btn-ghost" data-back hidden>Back</button>
+                  <button type="submit" class="btn" data-next>Continue</button>
+                </div>
+                <div class="done" hidden>
+                  <p class="done-title">The form did not send.</p>
+                  <p class="lede">Email the note below, or call (516) 226-7969.</p>
+                  <div class="summary"></div>
+                  <div class="done-actions">
+                    <a class="btn" data-mailto href="mailto:info@simpleinsure.co?subject=Quote%20request">Email info@simpleinsure.co <span class="arr" aria-hidden="true">→</span></a>
+                    <button type="button" class="btn-ghost" data-copy>Copy the summary</button>
+                    <a class="btn-ghost" href="tel:+15162267969">Call (516) 226-7969</a>
+                  </div>
+                </div>
+              </form>
+            </div>
           </div>
 
           <div id="pane-review" class="pick-pane k-request__pane" role="tabpanel" aria-labelledby="pick-review" hidden>
@@ -416,6 +535,7 @@ f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('
 <script src="../si-track.js?v=1" defer></script>
 <script src="../attrib.js?v=1" defer></script>
 <script src="../quote9.js?v=6" defer></script>
+<script src="../quote-intake.js?v=1" defer></script>
 <script src="../v2.js?v=3" defer></script>
 <script src="../v4.js?v=1" defer></script>
 <script src="../v7.js?v=1" defer></script>
