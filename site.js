@@ -510,7 +510,7 @@
     }
     location.href = href;
   }
-  // Forms post to our own lead endpoint (SimpleSign on Render), which emails the lead through Resend.
+  // Forms post to our own lead endpoint at sign.simpleinsure.co, which emails the lead through Resend.
   // It replaced FormSubmit on 2026-12-01. A delivered send is JSON { ok: true, id: "<provider id>" }.
   // Only that reply is a success. { ok: true } with no id is not a send (the honeypot reply) and does
   // not count. On a delivered send the page goes to /thank-you/, which fires the form conversion
@@ -522,8 +522,8 @@
   // send_to, so it is not the form conversion.
   // The endpoint is on a free instance that sleeps when idle, so the first touch of a form wakes it.
   // Phone taps stay on the tel: listener above, including the fallback call link.
-  var FORM_ENDPOINT = "https://simplesign.onrender.com/api/lead";
-  var FORM_WAKE_URL = "https://simplesign.onrender.com/healthz";
+  var FORM_ENDPOINT = "https://sign.simpleinsure.co/api/lead";
+  var FORM_WAKE_URL = "https://sign.simpleinsure.co/healthz";
   var MAX_UPLOAD = 10 * 1024 * 1024;
   var THANK_YOU = "/thank-you/";
   var FORM_CONVERSION = "AW-18528347675/PTnLCK3M2aodEJvMgINF";
