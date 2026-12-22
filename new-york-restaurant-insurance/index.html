@@ -30,6 +30,7 @@
   html.veil .site-header:before{content:none !important;display:none !important;background:transparent !important}
 }
 </style>
+<link rel="stylesheet" href="../a11y.css?v=1">
 <link rel="stylesheet" href="../site.css?v=59">
 <link rel="stylesheet" href="../r8.css?v=1">
 <link rel="stylesheet" href="../v9.css?v=11">
@@ -58,8 +59,8 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><details><summary><a href="../coverage/">Coverage</a></summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary><a href="../who-we-help/">Who we help</a></summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a></details><a href="../guides/">Guides</a><a href="../client-center/">Client Center</a></nav>
-  <div class="sheet-cta"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
+  <nav aria-label="Mobile"><details><summary>Coverage</summary><a href="../real-estate-program/">Real Estate Program</a><a href="../coverage/#property">Property</a><a href="../coverage/#liability">General liability</a><a href="../coverage/#workers-compensation">Workers compensation</a><a href="../coverage/#personal">Personal</a><a href="../coverage/">All coverage</a></details><details><summary>Who we help</summary><a href="../real-estate-program/">Real estate owners</a><a href="../new-york-contractor-insurance/">Contractors</a><a href="../new-york-restaurant-insurance/">Restaurants</a><a href="../coverage/#personal">Personal</a><a href="../new-york-building-insurance/">NYC buildings</a><a href="../who-we-help/">Everyone we help</a></details><a href="../guides/">Guides</a><a href="../client-center/">Client Center</a></nav>
+  <div class="sheet-cta" role="region" aria-label="Call, email or get a quote"><a class="btn" href="../quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
 <main id="main" class="card-flow s4-page s4-nyc-restaurants">
   <section class="s4-hero s4-hero--navy" aria-labelledby="restaurant-h">
@@ -99,8 +100,8 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     <p class="qf-h">Get a quick call back</p>
     <p class="qf-sub">A licensed broker calls you back the same business day if you send this before 4 PM ET.</p>
     <input type="hidden" name="reason" value="restaurant-callback">
-    <div class="qf-field"><label for="rs-name">Your name</label><input id="rs-name" name="name" type="text" required autocomplete="name" placeholder="First and last name"></div>
-    <div class="qf-field"><label for="rs-phone">Phone number</label><input id="rs-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555"></div>
+    <div class="qf-field"><label for="rs-name">Your name</label><input id="rs-name" name="name" type="text" required aria-required="true" autocomplete="name" placeholder="First and last name" data-error="Add your name." aria-describedby="rs-name-err"><p class="field-error" id="rs-name-err" hidden></p></div>
+    <div class="qf-field"><label for="rs-phone">Phone number</label><input id="rs-phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" data-error="Add a phone number." aria-describedby="rs-phone-err"><p class="field-error" id="rs-phone-err" hidden></p></div>
     <fieldset class="qf-chips"><legend>What kind of business? <span>Optional</span></legend><div class="qf-chip-row"><input type="radio" name="line" id="rs-c1" value="hospitality"><label for="rs-c1">Restaurant</label><input type="radio" name="line" id="rs-c2" value="cafe"><label for="rs-c2">Cafe</label><input type="radio" name="line" id="rs-c3" value="deli"><label for="rs-c3">Deli</label><input type="radio" name="line" id="rs-c4" value="other"><label for="rs-c4">Other</label></div></fieldset>
         <p class="form-error" role="alert" hidden></p>
   </div>
@@ -441,7 +442,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   </div>
 </footer>
 <a class="quote-sticky" href="../quote/">Get a quote</a>
-<script src="../site.js?v=56" defer></script>
+<script src="../site.js?v=57" defer></script>
 <script src="../si-track.js?v=1" defer></script>
 <script src="../attrib.js?v=1" defer></script>
 <script src="../v2.js?v=3" defer></script>

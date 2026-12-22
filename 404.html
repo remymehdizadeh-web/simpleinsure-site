@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="a11y.css?v=1">
 <link rel="stylesheet" href="site.css?v=59">
 <style>
 .m-only{display:none}
@@ -69,8 +70,8 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><details><summary><a href="coverage/">Coverage</a></summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary><a href="who-we-help/">Who we help</a></summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a></details><a href="guides/">Guides</a><a href="client-center/">Client Center</a></nav>
-  <div class="sheet-cta"><a class="btn" href="quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
+  <nav aria-label="Mobile"><details><summary>Coverage</summary><a href="real-estate-program/">Real Estate Program</a><a href="coverage/#property">Property</a><a href="coverage/#liability">General liability</a><a href="coverage/#workers-compensation">Workers compensation</a><a href="coverage/#personal">Personal</a><a href="coverage/">All coverage</a></details><details><summary>Who we help</summary><a href="real-estate-program/">Real estate owners</a><a href="new-york-contractor-insurance/">Contractors</a><a href="new-york-restaurant-insurance/">Restaurants</a><a href="coverage/#personal">Personal</a><a href="new-york-building-insurance/">NYC buildings</a><a href="who-we-help/">Everyone we help</a></details><a href="guides/">Guides</a><a href="client-center/">Client Center</a></nav>
+  <div class="sheet-cta" role="region" aria-label="Call, email or get a quote"><a class="btn" href="quote/">Get a quote</a><a href="tel:+15162267969">(516) 226-7969</a><a href="mailto:info@simpleinsure.co">info@simpleinsure.co</a></div>
 </div>
 <main id="main" class="s4-page card-flow">
   <style>
@@ -80,7 +81,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
     #main.s4-page .s4-missing h1.s4-title{font-size:var(--s4-display);max-width:11em}
     #main.s4-page .s4-recovery .s4-card{background:#fff;min-height:240px}
     #main.s4-page .s4-recovery .s4-card:is(:hover,:focus-visible){background:var(--s4-navy)}
-    #main.s4-page .s4-recovery h3{font:500 clamp(28px,2.7vw,40px)/1.1 var(--s4-serif);letter-spacing:-.035em}
+    body #main.s4-page .s4-recovery h2{font-size:clamp(19px,1.6vw,24px)!important;font-weight:550!important;line-height:1.31!important;letter-spacing:-.022em!important}
     @media(max-width:800px){
       #main.s4-page .s4-recovery .s4-card{min-height:0;gap:21px}
     }
@@ -129,7 +130,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
           <path class="s4-stroke" d="M12 26h2m20 0h2"/>
         </svg>
         <div class="s4-card__body">
-          <h3>Home</h3>
+          <h2>Home</h2>
           <p>Commercial and personal insurance.</p>
         </div>
       </a>
@@ -143,7 +144,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
           <path class="s4-stroke" d="m27 31 3 3 5-6"/>
         </svg>
         <div class="s4-card__body">
-          <h3>Policy review</h3>
+          <h2>Policy review</h2>
           <p>A second reading of a current policy.</p>
         </div>
       </a>
@@ -156,7 +157,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
           <path class="s4-stroke" d="M7 8Q24-2 41 8"/>
         </svg>
         <div class="s4-card__body">
-          <h3>Contact</h3>
+          <h2>Contact</h2>
           <p>Call, or send a note.</p>
         </div>
       </a>
@@ -203,7 +204,7 @@ gtag('config', 'G-ZQH2G4PPLQ', { allow_google_signals: false, allow_ad_personali
   </div>
 </footer>
 <a class="quote-sticky" href="quote/">Get a quote</a>
-<script src="site.js?v=56" defer></script>
+<script src="site.js?v=57" defer></script>
 <script src="si-track.js?v=1" defer></script>
 <script src="attrib.js?v=1" defer></script>
 <script src="v2.js?v=3" defer></script>
