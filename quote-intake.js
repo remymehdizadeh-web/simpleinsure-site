@@ -4,7 +4,6 @@
   var shortForm = d.getElementById("quote-form");
   var intake = d.getElementById("building-intake");
   var intakeForm = d.getElementById("building-intake-form");
-  var openBtn = d.getElementById("open-building-intake");
   var closeBtn = d.getElementById("close-building-intake");
   var buildingChip = d.getElementById("gq-line-building");
   if (!shortForm || !intake || !intakeForm) return;
@@ -50,14 +49,15 @@
     } catch (e2) {}
   }
 
-  function showIntake(on) {
+  function showIntake(on, moveFocus) {
     intake.hidden = !on;
     shortForm.hidden = on;
-    if (openBtn) openBtn.hidden = on;
     if (on) {
       fillAttr();
-      var first = intakeForm.querySelector("input, select, textarea");
-      if (first && first.focus) setTimeout(function () { first.focus(); }, 20);
+      var heading = intakeForm.querySelector("[data-step]:not([hidden]) [data-step-heading]");
+      if (heading && moveFocus) setTimeout(function () { heading.focus(); }, 20);
+    } else if (buildingChip && moveFocus) {
+      buildingChip.focus();
     }
   }
 
@@ -92,16 +92,27 @@
   var line = (params().get("line") || params().get("type") || params().get("intake") || "").toLowerCase();
   if (buildingLines[line] || line === "building") showIntake(true);
 
-  if (openBtn) openBtn.addEventListener("click", function () { showIntake(true); });
-  if (closeBtn) closeBtn.addEventListener("click", function () { showIntake(false); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { showIntake(false, true); });
   if (buildingChip) {
-    buildingChip.addEventListener("change", function () {
-      if (buildingChip.checked) showIntake(true);
+    // Arrow keys select a radio just by passing over it, so only a deliberate pick swaps the form.
+    var arrowed = false;
+    var chips = buildingChip.closest("fieldset") || shortForm;
+    chips.addEventListener("keydown", function (e) {
+      arrowed = /^Arrow/.test(e.key);
+      if (e.target === buildingChip && buildingChip.checked && (e.key === " " || e.key === "Enter")) {
+        e.preventDefault();
+        showIntake(true, true);
+      }
+    });
+    chips.addEventListener("pointerdown", function () { arrowed = false; });
+    // click, not change: Building can still be checked after someone closes the intake.
+    buildingChip.addEventListener("click", function () {
+      if (!arrowed) showIntake(true, true);
     });
   }
 
-  intakeForm.addEventListener("focusin", function () {
-    if (started) return;
+  intakeForm.addEventListener("focusin", function (e) {
+    if (started || e.target.hasAttribute("data-step-heading")) return;
     started = true;
     track("form_start", { form_name: "building_intake" });
   });

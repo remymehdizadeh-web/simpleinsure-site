@@ -1,0 +1,62 @@
+/* Accessibility layer. Loads before every other stylesheet on purpose:
+   for !important rules the first declared cascade layer wins, so these rules
+   beat the ID selectors and the layered !important rules in r8.css and v9.css. */
+@layer a11y {
+  /* Two-tone focus ring: a white band inside a blue band, so one of the two
+     always has 3:1 contrast on white, navy, blue and photo backgrounds. */
+  :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible,
+  .skip:focus,
+  input:is([type="radio"], [type="checkbox"]):focus-visible + label {
+    outline: 3px solid #1169be !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px #fff !important;
+  }
+
+  /* These sit against a clipped edge, so the ring goes inside them. */
+  :is(.s4-toc a, .s4-matrix a, #contact-form [data-next]):focus-visible {
+    outline-offset: -3px !important;
+    box-shadow: inset 0 0 0 5px #fff !important;
+  }
+
+  /* Step headings take focus from script only, so they need no ring. */
+  [data-step-heading]:focus {
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Escape closes the desktop menu even while its link still has focus. */
+  .drop.mega.is-shut > .mega-panel {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* Quote choices: 3:1 border, same grey as the other forms. */
+  .r9-line-chips .qf-chip-row input:not(:checked) + label:not(:hover) {
+    border-color: #74899f !important;
+  }
+
+  .r9-line-chips .chip-hint {
+    margin: 10px 0 0 !important;
+    color: #405469 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+
+  .field > label > .opt {
+    margin-left: 6px !important;
+    font-weight: 450 !important;
+  }
+
+  /* Long web addresses wrap instead of being cut off when text spacing is increased. */
+  .s4-answer p {
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Keep a focused link clear of the fixed call bar on phones. */
+  @media (max-width: 980px) {
+    html {
+      scroll-padding-bottom: 96px !important;
+    }
+  }
+}
