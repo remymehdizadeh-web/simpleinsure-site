@@ -42,7 +42,7 @@
 }
 </style>
 <link rel="stylesheet" href="r8.css?v=1">
-<link rel="stylesheet" href="v9.css?v=12">
+<link rel="stylesheet" href="v9.css?v=10">
 <script>document.documentElement.classList.toggle("scrolled",(window.scrollY||0)>8);if(matchMedia("(max-width:980px)").matches)document.documentElement.classList.add("is-mobile");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preload" as="image" href="photos/hero-1200.webp" imagesrcset="photos/hero-800.webp 800w, photos/hero-1200.webp 1200w, photos/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.simpleinsure.co/#agency","name":"SimpleINSURE Brokerage LLC","legalName":"SimpleINSURE Brokerage LLC","alternateName":"SimpleINSURE","description":"Independent New York insurance broker for apartment, mixed-use and commercial building owners in New York City, Nassau County and Suffolk County. Also places contractor, restaurant, small business and personal insurance.","url":"https://www.simpleinsure.co/","logo":"https://www.simpleinsure.co/img/simpleinsure-wordmark.png","image":"https://www.simpleinsure.co/img/og.png","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","address":{"@type":"PostalAddress","streetAddress":"900 Stewart Ave, Suite 210","addressLocality":"Garden City","addressRegion":"NY","postalCode":"11530","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"areaServed":[{"@type":"City","name":"New York City"},{"@type":"AdministrativeArea","name":"Manhattan, New York"},{"@type":"AdministrativeArea","name":"Brooklyn, New York"},{"@type":"AdministrativeArea","name":"Queens, New York"},{"@type":"AdministrativeArea","name":"The Bronx, New York"},{"@type":"AdministrativeArea","name":"Staten Island, New York"},{"@type":"AdministrativeArea","name":"Nassau County, New York"},{"@type":"AdministrativeArea","name":"Suffolk County, New York"}],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-516-226-7969","email":"info@simpleinsure.co","areaServed":"US-NY","availableLanguage":"English"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"New York insurance broker license (property and casualty)","identifier":"BR-1984615","recognizedBy":{"@type":"GovernmentOrganization","name":"New York State Department of Financial Services"}},"knowsAbout":["Apartment building insurance","Mixed-use building insurance","Commercial property insurance","Landlord insurance","Co-op and condo building insurance","Loss of rents coverage","General liability insurance","Commercial umbrella insurance","Restaurant insurance","Contractor insurance","Workers compensation insurance","Businessowners policy","Homeowners insurance","Personal umbrella insurance"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Building owner insurance","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apartment building insurance","url":"https://www.simpleinsure.co/new-york-building-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mixed-use building insurance","url":"https://www.simpleinsure.co/nyc-mixed-use-building-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landlord insurance","url":"https://www.simpleinsure.co/landlord-insurance/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Real Estate Program","url":"https://www.simpleinsure.co/real-estate-program/"}}]},"sameAs":["https://nextdoor.com/page/simpleinsure-garden-city-ny/","https://www.google.com/maps/place/?q=place_id:ChIJ--yzpqQ1h00RXoK6s7gIWR4"]},{"@type":"WebSite","@id":"https://www.simpleinsure.co/#website","url":"https://www.simpleinsure.co/","name":"SimpleINSURE","alternateName":"SimpleINSURE Brokerage LLC","inLanguage":"en-US","publisher":{"@id":"https://www.simpleinsure.co/#agency"}}]}</script>
@@ -367,20 +367,40 @@ f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('
             <strong>$1M <small>to</small> <span>$5M.</span></strong>
           </div>
 
-          <figure class="v7-store-photo">
-            <picture>
-              <source media="(max-width: 640px)" type="image/webp" srcset="photos/grays-papaya-corner-800.webp 800w, photos/grays-papaya-corner-1200.webp 1200w" sizes="92vw">
-              <img
-                src="photos/grays-papaya-1200.webp"
-                srcset="photos/grays-papaya-800.webp 800w, photos/grays-papaya-1200.webp 1200w, photos/grays-papaya-1600.webp 1600w, photos/grays-papaya-2400.webp 2400w"
-                sizes="(max-width: 900px) 92vw, 46vw"
-                width="1600"
-                height="843"
-                alt="Gray's Papaya storefront at 72nd Street and Broadway"
-                loading="lazy"
-                decoding="async">
-            </picture>
-          </figure>
+          <svg class="v7-storefront" aria-hidden="true" focusable="false" viewBox="0 0 460 218">
+            <defs>
+              <pattern id="v7-brick" width="20" height="10" patternUnits="userSpaceOnUse">
+                <path d="M0 0h20M0 5h20M5 0v5m10 0v5" stroke-width=".5" opacity=".32"/>
+              </pattern>
+              <pattern id="v7-canopy" width="24" height="32" patternUnits="userSpaceOnUse">
+                <path d="M0 0h12v32H0z" fill="currentColor" opacity=".075" stroke="none"/>
+                <path d="M0 0v32m12-32v32" stroke-width=".75"/>
+              </pattern>
+              <g id="v7-upper-window">
+                <path d="M0 0h42v64H0zM4 4h34v56H4zM21 4v56M4 32h34M-4 65h50v4H-4zM-4-4h50v4H-4z"/>
+                <path d="M8 8h9v20H8zm17 0h9v20h-9zM8 36h9v20H8zm17 0h9v20h-9z" stroke-width=".7" opacity=".45"/>
+              </g>
+            </defs>
+            <path d="M50 218V15h346v203" fill="url(#v7-brick)"/>
+            <path d="M35 15h374V9H35zM40 5h364M43 19h356M46 23h350M45 103h356M40 107h365v5H40z"/>
+            <path d="M58 15v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4m12-4v4" opacity=".6"/>
+            <use href="#v7-upper-window" x="75" y="30"/>
+            <use href="#v7-upper-window" x="138" y="30"/>
+            <use href="#v7-upper-window" x="257" y="30"/>
+            <use href="#v7-upper-window" x="320" y="30"/>
+            <path d="M205 26h30v73h-30zM209 30h22v65h-22zM220 30v65m-11-34h22" fill="#FBFAF7"/>
+            <g stroke-width=".95">
+              <path d="M191 56h58v8h-58zM191 92h58v8h-58zM195 56v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8"/>
+              <path d="M195 92v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8M198 64l39 28m-32-28 39 28"/>
+              <path d="m204 68 5-3m2 7 5-3m2 7 5-3m2 7 5-3m2 7 5-3m2 7 5-3"/>
+            </g>
+            <path d="M49 112h347v29H49z" fill="#FBFAF7"/>
+            <path d="M53 116h339v21H53zM65 126h60m196 0h60M142 122h158m-130 8h102" opacity=".65"/>
+            <path d="M50 141h346l13 25H36z" fill="url(#v7-canopy)"/>
+            <path d="M36 166v4q6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0v-4" fill="#FBFAF7"/>
+            <path d="M48 174v44m348-44v44M58 176h116v42H58zM64 181h104v29H64zM116 181v29m-52-19h104M183 176h79v42h-79zM189 181h67v37h-67zM222 181v37m-26-19h19m14 0h19M272 176h114v42H272zM278 181h102v29H278zM329 181v29m-51-19h102"/>
+            <path d="M13 217h434M5 212h39m354 0h56M22 212V91m-4 0h8m-4-13v13m-7-13h14m-14 0 2-13h10l2 13m-12-13 5-6 5 6M425 212V95m-7 0h14m-7 0V76m-10 0h20v11h-20z"/>
+          </svg>
         </div>
       </div>
     </section>
