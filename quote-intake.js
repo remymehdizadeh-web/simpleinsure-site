@@ -50,14 +50,16 @@
     } catch (e2) {}
   }
 
-  function showIntake(on) {
+  function showIntake(on, moveFocus) {
     intake.hidden = !on;
     shortForm.hidden = on;
     if (openBtn) openBtn.hidden = on;
     if (on) {
       fillAttr();
-      var first = intakeForm.querySelector("input, select, textarea");
-      if (first && first.focus) setTimeout(function () { first.focus(); }, 20);
+      var heading = intakeForm.querySelector("[data-step]:not([hidden]) [data-step-heading]");
+      if (heading && moveFocus) setTimeout(function () { heading.focus(); }, 20);
+    } else if (openBtn && moveFocus) {
+      openBtn.focus();
     }
   }
 
@@ -92,16 +94,27 @@
   var line = (params().get("line") || params().get("type") || params().get("intake") || "").toLowerCase();
   if (buildingLines[line] || line === "building") showIntake(true);
 
-  if (openBtn) openBtn.addEventListener("click", function () { showIntake(true); });
-  if (closeBtn) closeBtn.addEventListener("click", function () { showIntake(false); });
+  if (openBtn) openBtn.addEventListener("click", function () { showIntake(true, true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { showIntake(false, true); });
   if (buildingChip) {
+    // Arrow keys select a radio just by passing over it, so only a deliberate pick swaps the form.
+    var arrowed = false;
+    var chips = buildingChip.closest("fieldset") || shortForm;
+    chips.addEventListener("keydown", function (e) {
+      arrowed = /^Arrow/.test(e.key);
+      if (e.target === buildingChip && buildingChip.checked && (e.key === " " || e.key === "Enter")) {
+        e.preventDefault();
+        showIntake(true, true);
+      }
+    });
+    chips.addEventListener("pointerdown", function () { arrowed = false; });
     buildingChip.addEventListener("change", function () {
-      if (buildingChip.checked) showIntake(true);
+      if (buildingChip.checked && !arrowed) showIntake(true, true);
     });
   }
 
-  intakeForm.addEventListener("focusin", function () {
-    if (started) return;
+  intakeForm.addEventListener("focusin", function (e) {
+    if (started || e.target.hasAttribute("data-step-heading")) return;
     started = true;
     track("form_start", { form_name: "building_intake" });
   });

@@ -22,8 +22,17 @@
   var sheet = d.getElementById("sheet");
   var scrollLock = 0;
 
+  // While the menu covers the page, keep keyboard and screen reader focus out of what is behind it.
+  function holdPage(on) {
+    [].forEach.call(d.body.children, function (el) {
+      if (el === sheet || el === header || el.tagName === "SCRIPT") return;
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
   function closeSheet() {
     if (!sheet || sheet.hidden) return;
+    holdPage(false);
     sheet.hidden = true;
     d.documentElement.classList.remove("nav-open");
     d.body.classList.remove("nav-open");
@@ -49,7 +58,8 @@
     headerShift = 0;
     d.documentElement.style.setProperty("--header-shift", "0px");
     menuBtn.setAttribute("aria-expanded", "true");
-    var first = sheet.querySelector("nav a, button");
+    holdPage(true);
+    var first = sheet.querySelector("nav summary, nav a");
     if (first) first.focus();
   }
   if (menuBtn && sheet) {
@@ -66,7 +76,10 @@
   }
   d.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closeSheet();
+      if (sheet && !sheet.hidden) {
+        closeSheet();
+        if (menuBtn) menuBtn.focus();
+      }
       d.querySelectorAll(".drop.is-open").forEach(function (el) {
         el.classList.remove("is-open");
         var b = el.querySelector("button");
@@ -77,8 +90,11 @@
   d.querySelectorAll(".drop.mega").forEach(function (drop) {
     var timer = 0;
     var top = drop.querySelector(".nav-top");
+    var panel = drop.querySelector(".mega-panel");
+    // "is-shut" keeps the panel closed after Escape until focus or the pointer leaves.
     function open() {
       clearTimeout(timer);
+      if (drop.classList.contains("is-shut")) return;
       d.querySelectorAll(".drop.mega.is-open").forEach(function (other) {
         if (other !== drop) {
           other.classList.remove("is-open");
@@ -98,24 +114,34 @@
       timer = setTimeout(close, 280);
     }
     if (top) {
-      top.setAttribute("aria-haspopup", "true");
+      if (panel && panel.id) top.setAttribute("aria-controls", panel.id);
       top.setAttribute("aria-expanded", drop.classList.contains("is-open") ? "true" : "false");
     }
     drop.addEventListener("mouseenter", open);
-    drop.addEventListener("mouseleave", later);
+    drop.addEventListener("mouseleave", function () {
+      if (!drop.contains(d.activeElement)) drop.classList.remove("is-shut");
+      later();
+    });
     drop.addEventListener("focusin", open);
     drop.addEventListener("focusout", function (e) {
-      if (!drop.contains(e.relatedTarget)) later();
+      if (!drop.contains(e.relatedTarget)) {
+        drop.classList.remove("is-shut");
+        later();
+      }
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !top || top.getAttribute("aria-expanded") !== "true") return;
+      clearTimeout(timer);
+      drop.classList.add("is-shut");
+      close();
+      if (panel && panel.contains(d.activeElement)) top.focus();
     });
     drop.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        close();
-        if (top) top.focus();
-      }
       if (e.key === "ArrowDown" && e.target === top) {
         var first = drop.querySelector(".mega-panel a");
         if (first) {
           e.preventDefault();
+          drop.classList.remove("is-shut");
           open();
           first.focus();
         }
@@ -838,7 +864,7 @@
       }
     }
     function errorSlot(el) {
-      var box = el.closest && el.closest(".q-field");
+      var box = el.closest && el.closest(".q-field, .qf-field, .field");
       if (box) {
         var own = box.querySelector(".field-error");
         if (own) return own;
@@ -883,12 +909,10 @@
           problemMsg = msg;
         }
         el.setAttribute("aria-invalid", "true");
-        if (el === problem) {
-          var slot = errorSlot(el);
-          if (slot) {
-            slot.textContent = msg;
-            slot.hidden = false;
-          }
+        var slot = errorSlot(el);
+        if (slot && slot.hidden) {
+          slot.textContent = msg;
+          slot.hidden = false;
         }
       }
       pane.querySelectorAll("input, select, textarea").forEach(function (el) {
