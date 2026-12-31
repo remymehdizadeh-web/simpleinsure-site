@@ -436,8 +436,18 @@
       seen[el.id] = 1;
       lines.push(name + ": " + val);
     });
+    var sms = form.querySelector('input[name="sms_consent"]');
+    if (sms) {
+      var smsYes = !sms.disabled && sms.checked;
+      lines.unshift("sms_consent: " + (smsYes ? "yes" : "no"));
+      if (smsYes) {
+        var smsBox = sms.closest(".sms-consent");
+        if (smsBox) lines.splice(1, 0, "sms_consent_text: " + smsBox.textContent.replace(/\s+/g, " ").trim() + " (/legal/#privacy-sms, /legal/#sms-terms)");
+      }
+    }
     var boxes = [];
     form.querySelectorAll('input[type="checkbox"]').forEach(function (el) {
+      if (el.name === "sms_consent") return;
       if (el.disabled || !el.checked || offForm(el, form)) return;
       if (el.name === "consent") {
         lines.push("Consent: yes");
