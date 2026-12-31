@@ -442,7 +442,7 @@
       lines.unshift("sms_consent: " + (smsYes ? "yes" : "no"));
       if (smsYes) {
         var smsBox = sms.closest(".sms-consent");
-        if (smsBox) lines.splice(1, 0, "sms_consent_text: " + smsBox.textContent.replace(/\s+/g, " ").trim() + " (/legal/#privacy-sms, /legal/#sms-terms)");
+        if (smsBox) lines.splice(1, 0, "sms_consent_text: " + smsBox.textContent.replace(/\s+/g, " ").trim() + " (/legal/#sms-terms)");
       }
     }
     var boxes = [];
